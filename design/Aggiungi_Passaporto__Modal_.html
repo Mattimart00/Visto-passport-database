@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aggiungi Passaporto — Visto</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c87b7725277ce0a2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#3B6CE7',
+        'on-primary-container': '#FDFBFF',
+        'secondary': '#B5C5FC',
+        'on-secondary': '#1E2E5B',
+        'secondary-container': '#384776',
+        'on-secondary-container': '#A7B7ED',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131A',
+        'on-background': '#E2E2EC',
+        'surface': '#11131A',
+        'surface-container-lowest': '#0C0E15',
+        'surface-container-low': '#191B23',
+        'surface-container': '#1D1F27',
+        'surface-container-high': '#282A31',
+        'on-surface': '#E2E2EC',
+        'on-surface-variant': '#C3C6D6',
+        'outline': '#8D90A0',
+        'outline-variant': '#434654',
+        'inverse-surface': '#E2E2EC',
+        'inverse-on-surface': '#2E3038',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full relative bg-surface flex flex-col">
+    <!-- Dimmed Background Dashboard Context (Non-interactive) -->
+    <div aria-hidden="true" class="flex-1 w-full opacity-25 pointer-events-none select-none overflow-hidden">
+      <header class="w-full bg-surface-container-low border-b border-outline-variant">
+        <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-baseline gap-gutter-sm">
+            <span class="font-headline text-headline-md text-on-surface">Visto</span>
+            <span class="font-mono text-mono-sm text-outline uppercase">Archivio Passaporti</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline">marco.bellini@esempio.it</span>
+            <span class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg">+ Aggiungi Passaporto</span>
+          </div>
+        </div>
+      </header>
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+        <div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhfbxJPi9trFZqvbhjNr4beb2g26ajj4U1wRuc6ALVrZA6XLBve7aRQ1kx6zOskU0UTFXH64Hy_zhtkdrm_9JZrBoTpcobtPyFZHmECXRn4o--c7iolb8beIWBBg3Rv5DhGILdKlNTVVglEjrfkPSQBKwTtoUnnmkIelbYYOr_WGjPKM5c3cYPF5F_CvMSNDy7snoIHjP-IiR9uLxt0RY7-V0Th0-PWFoQQNHZ2BLjDmxOHSEfFDE" alt class="w-full h-full object-cover" data-stitch-original-src="816431a190860e7d===../../images/passport_italy.jpg">
+          </div>
+          <div class="p-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Italia</span>
+          </div>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden hidden sm:block">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsMhPxAe168OHZ0hOaN8v_sg-DypnlUaeASgkir5Euzb-1dTmMtdWg4IKucx23QuAuU2ra_xumw9lfrnFy-1Csy_dV8Eb9RLjnUyQq8Og-b6C25oR_1GkXGYtS2C-yq6LxF90B0X6jiSuT0aJbIcbSlKczWEQr75IS5w-KasqwRCMg6Y3IoT9vTJ0rBh-LEzBOGPczcHzMwyT0VcYqyK_q4ccAYD_NcG7QIVe9AJXx6Tw42ei06Nk4" alt class="w-full h-full object-cover" data-stitch-original-src="dbff01dc3605775f===../../images/passport_japan.jpg">
+          </div>
+          <div class="p-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Giappone</span>
+          </div>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden hidden md:block">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYdmjV9YelfDD8b1AWKD4j2AKRoq-cMsmoNbmL7sBHpuNO9MG-4ZFjPyh2WfPaRPZF7R39LyoVWYC6B7qq6T-2Y6L8YgzK4LKH9xINXZjuh7P2sbV9dJhhFGJwwZJEVwC4CabyHvfzlREYPRDrRs8_xMc1a8FupFsEvhvjXLhA8fH_4BqhiIT1E_vLlWxX3jPY6kpNP-y90Bp74Yl3zCW09za7dBRJ6x9tUgUZGv3a4nqq4n-RE1vje1rY26-W" alt class="w-full h-full object-cover" data-stitch-original-src="a95f88c9df0590d8===../../images/passport_switzerland.jpg">
+          </div>
+          <div class="p-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Svizzera</span>
+          </div>
+        </div>
+        <div class="bg-surface-container-low border border-outline-variant rounded overflow-hidden hidden md:block">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY8th0tFK_IseBnwswXtDkvsODmX85LqqDLtOJOxSCmmA5uDfHVchYUXVUS9Zm_khJVR4hcp9PH6C3unkcUVAK_USSdK9UFzzCD3SiWDLU8e_IjoSHheGJdSmexR9tGhSt_u-kZB7cdLcF3Se4s66qqxdBKOmNfcDGdUZMNEh71X1zFl1gqG0UAi0vuwX3qpJEkURzmCAfZFIROCPMeCWBhdiOaQjRxJRt4XBsYOIzPpaem_8VQsGhUA" alt class="w-full h-full object-cover" data-stitch-original-src="db3c6887ff201b54===../../images/passport_norway.jpg">
+          </div>
+          <div class="p-gutter-md">
+            <span class="font-title text-title-md text-on-surface">Norvegia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Scrim & Centered Dialog -->
+    <div class="fixed inset-0 z-20 bg-surface-container-lowest/85 flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full max-w-[560px] bg-surface-container-low border border-outline-variant rounded flex flex-col">
+        <!-- Modal Header -->
+        <header class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-outline uppercase" data-design-text-token="mono-sm">Nuovo Passaporto</span>
+            <h1 id="modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Aggiungi alla collezione</h1>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button id="modal-close-icon-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Chiudi" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Modal Body -->
+        <form id="add-passport-form" class="p-gutter-lg flex flex-col gap-gutter-lg" novalidate>
+
+          <!-- Searchable Select Dropdown for Country -->
+          <div class="relative flex flex-col gap-gutter-xs" id="country-combobox-wrapper">
+            <label for="country-search-input" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Paese</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="country-search-input" type="text" role="combobox" aria-expanded="false" aria-controls="country-listbox" aria-autocomplete="list" placeholder="Cerca o seleziona un paese..." autocomplete="off" class="w-full min-h-11 pl-10 pr-10 py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <button id="country-dropdown-toggle" type="button" aria-label="Apri lista paesi" class="absolute right-1.5 inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+
+            <!-- Dropdown Options List -->
+            <ul id="country-listbox" role="listbox" hidden class="absolute top-full left-0 right-0 mt-1 z-30 max-h-48 overflow-y-auto bg-surface-container border border-outline-variant rounded-sm py-gutter-xs"></ul>
+          </div>
+
+          <!-- Drag-and-Drop Upload + 88:125 Aspect Ratio Preview -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Copertina passaporto (88:125)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-stretch">
+              <!-- Strict 88:125 Preview Container -->
+              <div class="sm:col-span-5 flex flex-col items-center justify-center">
+                <div id="preview-frame" class="w-full max-w-[160px] aspect-[88/125] bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex flex-col items-center justify-center relative">
+                  <img id="cover-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDhfbxJPi9trFZqvbhjNr4beb2g26ajj4U1wRuc6ALVrZA6XLBve7aRQ1kx6zOskU0UTFXH64Hy_zhtkdrm_9JZrBoTpcobtPyFZHmECXRn4o--c7iolb8beIWBBg3Rv5DhGILdKlNTVVglEjrfkPSQBKwTtoUnnmkIelbYYOr_WGjPKM5c3cYPF5F_CvMSNDy7snoIHjP-IiR9uLxt0RY7-V0Th0-PWFoQQNHZ2BLjDmxOHSEfFDE" alt="Anteprima copertina passaporto" class="w-full h-full object-cover hidden" data-stitch-original-src="816431a190860e7d===../../images/passport_italy.jpg">
+                  <div id="cover-preview-placeholder" class="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[24px] text-outline" aria-hidden="true">book</span>
+                    <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">88:125</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drag & Drop Box -->
+              <div class="sm:col-span-7 flex flex-col">
+                <label id="drop-zone" for="cover-file-input" tabindex="0" class="flex-1 min-h-[180px] bg-surface-container-lowest border border-dashed border-outline hover:border-primary rounded-sm p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">upload_file</span>
+                  <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Trascina qui l&#39;immagine</span>
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">oppure clicca per scegliere un file JPG, PNG o WebP</span>
+                  <span id="selected-file-name" class="font-mono text-mono-sm text-outline hidden" data-design-text-token="mono-sm"></span>
+                  <input id="cover-file-input" type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <p id="modal-feedback" role="alert" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm"></p>
+
+          <!-- Modal Footer Actions -->
+          <footer class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-end gap-gutter-sm">
+            <!-- COMPONENT: button-secondary -->
+            <button id="modal-cancel-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
+              <span data-design-text-token="label-lg">Chiudi</span>
+            </button>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="modal-save-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container hover:border-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
+              <span data-design-text-token="label-lg">Salva nella collezione</span>
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var countries = [
+        { name: 'Australia', continent: 'Oceania' },
+        { name: 'Bhutan', continent: 'Asia' },
+        { name: 'Brasile', continent: 'Americhe' },
+        { name: 'Canada', continent: 'Americhe' },
+        { name: 'Corea del Sud', continent: 'Asia' },
+        { name: 'Francia', continent: 'Europa' },
+        { name: 'Germania', continent: 'Europa' },
+        { name: 'Giappone', continent: 'Asia' },
+        { name: 'Italia', continent: 'Europa' },
+        { name: 'Marocco', continent: 'Africa' },
+        { name: 'Norvegia', continent: 'Europa' },
+        { name: 'Nuova Zelanda', continent: 'Oceania' },
+        { name: 'Portogallo', continent: 'Europa' },
+        { name: 'Regno Unito', continent: 'Europa' },
+        { name: 'Sudafrica', continent: 'Africa' },
+        { name: 'Svizzera', continent: 'Europa' }
+      ];
+
+      var searchInput = document.getElementById('country-search-input');
+      var dropdownToggle = document.getElementById('country-dropdown-toggle');
+      var listbox = document.getElementById('country-listbox');
+      var wrapper = document.getElementById('country-combobox-wrapper');
+      var dropZone = document.getElementById('drop-zone');
+      var fileInput = document.getElementById('cover-file-input');
+      var previewImg = document.getElementById('cover-preview-img');
+      var previewPlaceholder = document.getElementById('cover-preview-placeholder');
+      var fileNameLabel = document.getElementById('selected-file-name');
+      var form = document.getElementById('add-passport-form');
+      var feedback = document.getElementById('modal-feedback');
+      var selectedCountry = '';
+
+      function renderOptions(query) {
+        var q = (query || '').trim().toLowerCase();
+        var filtered = countries.filter(function (c) {
+          return !q || c.name.toLowerCase().indexOf(q) !== -1;
+        });
+
+        listbox.innerHTML = '';
+        if (filtered.length === 0) {
+          var emptyLi = document.createElement('li');
+          emptyLi.className = 'px-gutter-md py-gutter-sm font-body text-body-sm text-outline';
+          emptyLi.textContent = 'Nessun paese trovato';
+          listbox.appendChild(emptyLi);
+          return;
+        }
+
+        filtered.forEach(function (country) {
+          var li = document.createElement('li');
+          li.setAttribute('role', 'option');
+          li.className = 'px-gutter-md py-gutter-sm flex items-center justify-between cursor-pointer font-body text-body-md text-on-surface hover:bg-surface-container-high';
+          li.innerHTML = '<span>' + country.name + '</span><span class="font-mono text-mono-sm text-outline">' + country.continent + '</span>';
+          li.addEventListener('mousedown', function (e) {
+            e.preventDefault();
+            selectedCountry = country.name;
+            searchInput.value = country.name;
+            closeListbox();
+          });
+          listbox.appendChild(li);
+        });
+      }
+
+      function openListbox() {
+        renderOptions(searchInput.value);
+        listbox.hidden = false;
+        searchInput.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeListbox() {
+        listbox.hidden = true;
+        searchInput.setAttribute('aria-expanded', 'false');
+      }
+
+      searchInput.addEventListener('focus', openListbox);
+      searchInput.addEventListener('input', function () {
+        selectedCountry = searchInput.value.trim();
+        openListbox();
+      });
+
+      dropdownToggle.addEventListener('click', function () {
+        if (listbox.hidden) {
+          openListbox();
+          searchInput.focus();
+        } else {
+          closeListbox();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!wrapper.contains(e.target)) {
+          closeListbox();
+        }
+      });
+
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        var reader = new FileReader();
+        reader.onload = function (evt) {
+          previewImg.src = evt.target.result;
+          previewImg.classList.remove('hidden');
+          previewPlaceholder.classList.add('hidden');
+          fileNameLabel.textContent = file.name;
+          fileNameLabel.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files[0]) {
+          handleFile(fileInput.files[0]);
+        }
+      });
+
+      dropZone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropZone.classList.add('border-primary', 'bg-surface-container');
+      });
+
+      dropZone.addEventListener('dragleave', function () {
+        dropZone.classList.remove('border-primary', 'bg-surface-container');
+      });
+
+      dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropZone.classList.remove('border-primary', 'bg-surface-container');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var countryVal = searchInput.value.trim();
+        if (!countryVal) {
+          feedback.textContent = 'Seleziona un paese prima di salvare.';
+          feedback.className = 'font-body text-body-sm text-error';
+          searchInput.focus();
+          return;
+        }
+        feedback.textContent = 'Passaporto "' + countryVal + '" pronto per il salvataggio.';
+        feedback.className = 'font-body text-body-sm text-primary';
+      });
+    })();
+  </script>
+
+
+</body></html>

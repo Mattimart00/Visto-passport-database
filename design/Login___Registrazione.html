@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accedi — Visto</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c87b7725277ce0a2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#3B6CE7',
+        'on-primary-container': '#FDFBFF',
+        'secondary': '#B5C5FC',
+        'on-secondary': '#1E2E5B',
+        'secondary-container': '#384776',
+        'on-secondary-container': '#A7B7ED',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131A',
+        'on-background': '#E2E2EC',
+        'surface': '#11131A',
+        'surface-container-lowest': '#0C0E15',
+        'surface-container-low': '#191B23',
+        'surface-container': '#1D1F27',
+        'surface-container-high': '#282A31',
+        'on-surface': '#E2E2EC',
+        'on-surface-variant': '#C3C6D6',
+        'outline': '#8D90A0',
+        'outline-variant': '#434654',
+        'inverse-surface': '#E2E2EC',
+        'inverse-on-surface': '#2E3038',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full bg-surface flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+    <main class="w-full max-w-[420px]">
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
+          <span class="font-mono text-mono-sm text-outline tracking-wider uppercase" data-design-text-token="mono-sm">Visto · Archivio Passaporti</span>
+          <h1 id="auth-title" class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Accedi</h1>
+          <p id="auth-subtitle" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Inserisci le tue credenziali per aprire la tua collezione.
+          </p>
+        </header>
+
+        <form id="auth-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</span>
+            <input id="email-input" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@esempio.it" required class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+
+          <!-- COMPONENT: input-field-password -->
+          <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Password</span>
+            <div class="relative flex items-center">
+              <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required class="w-full min-h-[44px] pl-gutter-md pr-10 py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <!-- COMPONENT: button-icon -->
+              <button id="toggle-password-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mostra password" aria-pressed="false" class="absolute right-1.5 inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <p id="form-feedback" role="alert" class="hidden font-body text-body-sm text-error" data-design-text-token="body-sm"></p>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button id="primary-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container hover:border-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low active:opacity-90">
+              <span id="primary-submit-label" data-design-text-token="label-lg">Accedi</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="mode-toggle-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low active:bg-surface-container-high">
+              <span id="mode-toggle-label" data-design-text-token="label-lg">Registrati</span>
+            </button>
+          </div>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var mode = 'login';
+      var authTitle = document.getElementById('auth-title');
+      var authSubtitle = document.getElementById('auth-subtitle');
+      var primaryLabel = document.getElementById('primary-submit-label');
+      var toggleLabel = document.getElementById('mode-toggle-label');
+      var modeToggleBtn = document.getElementById('mode-toggle-btn');
+      var passwordInput = document.getElementById('password-input');
+      var emailInput = document.getElementById('email-input');
+      var togglePasswordBtn = document.getElementById('toggle-password-btn');
+      var togglePasswordIcon = document.getElementById('toggle-password-icon');
+      var authForm = document.getElementById('auth-form');
+      var formFeedback = document.getElementById('form-feedback');
+
+      modeToggleBtn.addEventListener('click', function () {
+        mode = mode === 'login' ? 'register' : 'login';
+        formFeedback.classList.add('hidden');
+        formFeedback.textContent = '';
+
+        if (mode === 'register') {
+          authTitle.textContent = 'Registrati';
+          authSubtitle.textContent = 'Crea un account per iniziare la tua collezione di passaporti.';
+          primaryLabel.textContent = 'Registrati';
+          toggleLabel.textContent = 'Accedi';
+          passwordInput.setAttribute('autocomplete', 'new-password');
+        } else {
+          authTitle.textContent = 'Accedi';
+          authSubtitle.textContent = 'Inserisci le tue credenziali per aprire la tua collezione.';
+          primaryLabel.textContent = 'Accedi';
+          toggleLabel.textContent = 'Registrati';
+          passwordInput.setAttribute('autocomplete', 'current-password');
+        }
+      });
+
+      togglePasswordBtn.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePasswordIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePasswordBtn.setAttribute('aria-label', isHidden ? 'Nascondi password' : 'Mostra password');
+        togglePasswordBtn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+      });
+
+      authForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var email = emailInput.value.trim();
+        var password = passwordInput.value;
+
+        if (!email || !email.includes('@')) {
+          formFeedback.textContent = 'Inserisci un indirizzo email valido.';
+          formFeedback.className = 'font-body text-body-sm text-error';
+          emailInput.focus();
+          return;
+        }
+
+        if (!password || password.length < 6) {
+          formFeedback.textContent = 'La password deve contenere almeno 6 caratteri.';
+          formFeedback.className = 'font-body text-body-sm text-error';
+          passwordInput.focus();
+          return;
+        }
+
+        formFeedback.textContent = mode === 'login'
+          ? 'Accesso in corso per ' + email + '.'
+          : 'Registrazione completata per ' + email + '.';
+        formFeedback.className = 'font-body text-body-sm text-primary';
+      });
+    })();
+  </script>
+
+
+</body></html>

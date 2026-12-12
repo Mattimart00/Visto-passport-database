@@ -1,0 +1,6 @@
+{
+  "name": "Visto — Passport Challenge",
+  "description": "Archivio personale e sfida di collezione passaporti dal mondo connesso a Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

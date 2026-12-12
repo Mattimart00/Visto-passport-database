@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collezione Passaporti — Visto</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c87b7725277ce0a2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#3B6CE7',
+        'on-primary-container': '#FDFBFF',
+        'secondary': '#B5C5FC',
+        'on-secondary': '#1E2E5B',
+        'secondary-container': '#384776',
+        'on-secondary-container': '#A7B7ED',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#11131A',
+        'on-background': '#E2E2EC',
+        'surface': '#11131A',
+        'surface-container-lowest': '#0C0E15',
+        'surface-container-low': '#191B23',
+        'surface-container': '#1D1F27',
+        'surface-container-high': '#282A31',
+        'on-surface': '#E2E2EC',
+        'on-surface-variant': '#C3C6D6',
+        'outline': '#8D90A0',
+        'outline-variant': '#434654',
+        'inverse-surface': '#E2E2EC',
+        'inverse-on-surface': '#2E3038',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.04em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full bg-surface flex flex-col">
+    <!-- Top Header -->
+    <header class="w-full bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-baseline gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Visto</h1>
+          <span class="font-mono text-mono-sm text-outline uppercase" data-design-text-token="mono-sm">Archivio Passaporti</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm sm:gap-gutter-md">
+          <span class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline" data-design-text-token="mono-sm">marco.bellini@esempio.it</span>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="add-passport-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container hover:border-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
+            <span data-design-text-token="label-lg">+ Aggiungi Passaporto</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button id="logout-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Esci</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Filter Bar -->
+      <section aria-label="Filtri collezione" class="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+        <!-- Search by Country -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md:col-span-5 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cerca paese</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="filter-search" type="search" placeholder="Es. Italia, Giappone, Svizzera..." class="w-full min-h-10 pl-10 pr-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Continent Dropdown -->
+        <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Continente</span>
+          <select id="filter-continent" class="w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="all">Tutti i continenti</option>
+            <option value="Europa">Europa</option>
+            <option value="Asia">Asia</option>
+            <option value="Americhe">Americhe</option>
+            <option value="Africa">Africa</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </label>
+
+        <!-- Rarity Dropdown -->
+        <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Rarità</span>
+          <select id="filter-rarity" class="w-full min-h-10 px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <option value="all">Tutte (1–4 ★)</option>
+            <option value="1">1 stella</option>
+            <option value="2">2 stelle</option>
+            <option value="3">3 stelle</option>
+            <option value="4">4 stelle</option>
+          </select>
+        </label>
+
+        <!-- Sort Toggle -->
+        <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ordina</span>
+          <button id="sort-toggle-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="w-full min-h-10 inline-flex items-center justify-between gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="sort-toggle-label" data-design-text-token="label-lg">A–Z</span>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">swap_vert</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Collection Summary Row -->
+      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+          <span id="visible-count" class="font-mono text-on-surface tabular-nums">8</span> passaporti nella collezione
+        </p>
+        <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">FORMATO 88:125</span>
+      </div>
+
+      <!-- Responsive Passport Grid -->
+      <section aria-label="Griglia passaporti" id="passport-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-lg">
+
+        <!-- Card 1: Italia -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Italia" data-continent="Europa" data-rarity="1" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhfbxJPi9trFZqvbhjNr4beb2g26ajj4U1wRuc6ALVrZA6XLBve7aRQ1kx6zOskU0UTFXH64Hy_zhtkdrm_9JZrBoTpcobtPyFZHmECXRn4o--c7iolb8beIWBBg3Rv5DhGILdKlNTVVglEjrfkPSQBKwTtoUnnmkIelbYYOr_WGjPKM5c3cYPF5F_CvMSNDy7snoIHjP-IiR9uLxt0RY7-V0Th0-PWFoQQNHZ2BLjDmxOHSEfFDE" alt="Copertina passaporto Italia" class="w-full h-full object-cover" data-stitch-original-src="816431a190860e7d===../../images/passport_italy.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Italia</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Europa</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 1 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Giappone -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Giappone" data-continent="Asia" data-rarity="2" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsMhPxAe168OHZ0hOaN8v_sg-DypnlUaeASgkir5Euzb-1dTmMtdWg4IKucx23QuAuU2ra_xumw9lfrnFy-1Csy_dV8Eb9RLjnUyQq8Og-b6C25oR_1GkXGYtS2C-yq6LxF90B0X6jiSuT0aJbIcbSlKczWEQr75IS5w-KasqwRCMg6Y3IoT9vTJ0rBh-LEzBOGPczcHzMwyT0VcYqyK_q4ccAYD_NcG7QIVe9AJXx6Tw42ei06Nk4" alt="Copertina passaporto Giappone" class="w-full h-full object-cover" data-stitch-original-src="dbff01dc3605775f===../../images/passport_japan.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Giappone</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Asia</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 2 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Svizzera -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Svizzera" data-continent="Europa" data-rarity="3" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYdmjV9YelfDD8b1AWKD4j2AKRoq-cMsmoNbmL7sBHpuNO9MG-4ZFjPyh2WfPaRPZF7R39LyoVWYC6B7qq6T-2Y6L8YgzK4LKH9xINXZjuh7P2sbV9dJhhFGJwwZJEVwC4CabyHvfzlREYPRDrRs8_xMc1a8FupFsEvhvjXLhA8fH_4BqhiIT1E_vLlWxX3jPY6kpNP-y90Bp74Yl3zCW09za7dBRJ6x9tUgUZGv3a4nqq4n-RE1vje1rY26-W" alt="Copertina passaporto Svizzera" class="w-full h-full object-cover" data-stitch-original-src="a95f88c9df0590d8===../../images/passport_switzerland.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Svizzera</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Europa</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 3 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Norvegia -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Norvegia" data-continent="Europa" data-rarity="2" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCY8th0tFK_IseBnwswXtDkvsODmX85LqqDLtOJOxSCmmA5uDfHVchYUXVUS9Zm_khJVR4hcp9PH6C3unkcUVAK_USSdK9UFzzCD3SiWDLU8e_IjoSHheGJdSmexR9tGhSt_u-kZB7cdLcF3Se4s66qqxdBKOmNfcDGdUZMNEh71X1zFl1gqG0UAi0vuwX3qpJEkURzmCAfZFIROCPMeCWBhdiOaQjRxJRt4XBsYOIzPpaem_8VQsGhUA" alt="Copertina passaporto Norvegia" class="w-full h-full object-cover" data-stitch-original-src="db3c6887ff201b54===../../images/passport_norway.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Norvegia</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Europa</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 2 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Canada -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Canada" data-continent="Americhe" data-rarity="1" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmgJEwKlONzZ0WJvPYqUH01kr9eddRADpsLJXc9zJ1k2Wr4eOO9blz4LucJ6P0328-mXd-PMOPyL727DvVBtezPTJ8yniIQQfa7UQteuldmQkbQiyWNYlDaL0MmmtM0PTlYqvfqP0P0-WjoOAW6pF6elmLiBURBH_cCbm_9RkC6izoXHPfCaim_qU_cIwX4bYBCXmir5P-l9IWYtnKOd_KOAc3T6fY0cqOrKJC6Uff2Dq2FPFeX6gy" alt="Copertina passaporto Canada" class="w-full h-full object-cover" data-stitch-original-src="c6fc9043ec6b7bb9===../../images/passport_canada.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Canada</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Americhe</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 1 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Australia -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Australia" data-continent="Oceania" data-rarity="2" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDhwNScZRva72uVkeeTpAmbFvnLOhEqLA66meEgi-Oh7nIO7P3GtAnpqX4_ICbGkUbHGgXljw7OgCioWyOEW2etPFIvQsS9H3yYiB3_c0rXtoRZFEHNGyE7BZU8KzO6mCy7HAlhanNkzowp-CXuWz4wy70S7miltTA7jyS0mUAXr6lBaxY4V8pnMu79QczdcVZrD5iywdbQ4UwiRMtBgrPj2RNnQyyJ5bBlQ8LXB6DamZEY2Z7qhDzw9-4m-A" alt="Copertina passaporto Australia" class="w-full h-full object-cover" data-stitch-original-src="5a700ce5282d9f81===../../images/passport_australia.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Australia</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Oceania</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 2 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7: Sudafrica -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Sudafrica" data-continent="Africa" data-rarity="3" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMtMi2h-SYs1Budsx8TZNR2YGmWw3-jmy74sMc7iGFeCkdcMii8XgoySXWdgCl1XxtcvPRqfFiFQYp4BJHqribtFiWOAndIDzjeRwvVnWeIaFn18eCdXLCNJTS8ZMIxenIVNeT4ZEWw7YU5OtRhP9tmsCl80o-Mw1znF0S38RaHJTWBy6Nvl0BHrIxqzQcwhftYKtNxgHHTGYdQRGtpM1tdChC3vS96sOKbX4KOCoLT5GAgYaV05Du1Q7nsVy4nQ" alt="Copertina passaporto Sudafrica" class="w-full h-full object-cover" data-stitch-original-src="0eb078ffcfca38b8===../../images/passport_south_africa.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sudafrica</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Africa</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 3 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-outline-variant" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 8: Bhutan -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-country="Bhutan" data-continent="Asia" data-rarity="4" class="passport-card bg-surface-container-low border border-outline-variant rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change hover:border-outline">
+          <div class="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByUgNFu85mEV3EcL6_2P-UDoOHPEJQ2fVKhZ3AUocsLcW0zxX5lGwslns1EcIjXh0rZBmyzbJT-NASAnPBEXYSQsW2Eqh7Vzf2YsK7XBE4Mm3NCBvKnTwtK2Ax-Jbmmg7thgPPYT4frhXA9FQ9wa2hYlJm8gvTTXoA6j1kPQ3e73cMPvQ8EopZU7QTBEQxScLiCzfLr-tvhtMXZaCBmeB_bhIYbdQjSaimlv1eNRy2zYWZOhP8DEiOTg" alt="Copertina passaporto Bhutan" class="w-full h-full object-cover" data-stitch-original-src="4c424fc86b2f7bfa===../../images/passport_bhutan.jpg">
+          </div>
+          <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bhutan</h2>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0" data-design-text-token="mono-sm">Asia</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant" aria-label="Rarità: 4 su 4 stelle">
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden w-full bg-surface-container-low border border-outline-variant rounded p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Nessun passaporto trovato</p>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prova a modificare i filtri di ricerca o selezione.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var searchInput = document.getElementById('filter-search');
+      var continentSelect = document.getElementById('filter-continent');
+      var raritySelect = document.getElementById('filter-rarity');
+      var sortToggleBtn = document.getElementById('sort-toggle-btn');
+      var sortToggleLabel = document.getElementById('sort-toggle-label');
+      var grid = document.getElementById('passport-grid');
+      var visibleCount = document.getElementById('visible-count');
+      var emptyState = document.getElementById('empty-state');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.passport-card'));
+      var sortMode = 'alpha'; // 'alpha' | 'rarity'
+
+      function applyFiltersAndSort() {
+        var query = searchInput.value.trim().toLowerCase();
+        var continent = continentSelect.value;
+        var rarity = raritySelect.value;
+
+        var sorted = cards.slice().sort(function (a, b) {
+          if (sortMode === 'rarity') {
+            var diff = Number(b.dataset.rarity) - Number(a.dataset.rarity);
+            if (diff !== 0) return diff;
+          }
+          return a.dataset.country.localeCompare(b.dataset.country, 'it');
+        });
+
+        var count = 0;
+        sorted.forEach(function (card) {
+          var matchesQuery = !query || card.dataset.country.toLowerCase().indexOf(query) !== -1;
+          var matchesContinent = continent === 'all' || card.dataset.continent === continent;
+          var matchesRarity = rarity === 'all' || card.dataset.rarity === rarity;
+          var visible = matchesQuery && matchesContinent && matchesRarity;
+
+          card.hidden = !visible;
+          if (visible) count += 1;
+          grid.appendChild(card);
+        });
+
+        visibleCount.textContent = String(count);
+        emptyState.classList.toggle('hidden', count > 0);
+      }
+
+      searchInput.addEventListener('input', applyFiltersAndSort);
+      continentSelect.addEventListener('change', applyFiltersAndSort);
+      raritySelect.addEventListener('change', applyFiltersAndSort);
+
+      sortToggleBtn.addEventListener('click', function () {
+        sortMode = sortMode === 'alpha' ? 'rarity' : 'alpha';
+        sortToggleLabel.textContent = sortMode === 'alpha' ? 'A–Z' : 'Rarità';
+        sortToggleBtn.setAttribute('aria-pressed', sortMode === 'rarity' ? 'true' : 'false');
+        applyFiltersAndSort();
+      });
+
+      applyFiltersAndSort();
+    })();
+  </script>
+
+
+</body></html>
