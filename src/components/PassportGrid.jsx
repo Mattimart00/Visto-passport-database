@@ -12,6 +12,8 @@ export default function PassportGrid({
   onDeleteRequest,
   onReplaceRequest,
   onInspectItem,
+  profilesMap,
+  fallbackOwnerName,
   ownershipBadges,
   myOwnedPassportIds,
   showMissingOnly = false,
@@ -125,7 +127,7 @@ export default function PassportGrid({
         <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-lg">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="bg-surface-container-low border border-outline-variant rounded overflow-hidden animate-pulse">
-              <div className="w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant" />
+              <div className="w-full aspect-[4/5] bg-surface-container-lowest border-b border-outline-variant" />
               <div className="p-gutter-md flex flex-col gap-gutter-sm">
                 <div className="h-5 w-2/3 bg-surface-container rounded-sm" />
                 <div className="h-4 w-1/3 bg-surface-container rounded-sm" />
@@ -141,9 +143,11 @@ export default function PassportGrid({
             const isMissingFromMe = Boolean(myOwnedPassportIds && !myOwnedPassportIds.has(item.passport_id));
             const socialText = ownershipBadges?.get(item.passport_id);
 
+            const photographerName = profilesMap?.get(item.user_id) || fallbackOwnerName || 'Giocatore';
+
             return (
               <article key={item.id} className={`bg-surface-container-low border rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change ${isMissingFromMe ? 'border-primary' : 'border-outline-variant hover:border-outline'}`}>
-                <div className="relative w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden flex items-center justify-center">
+                <div className="relative w-full aspect-[4/5] bg-surface-container-lowest border-b border-outline-variant overflow-hidden flex items-center justify-center">
                   {onInspectItem ? (
                     <button
                       type="button"
@@ -152,22 +156,25 @@ export default function PassportGrid({
                       className="group w-full h-full flex items-center justify-center cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                     >
                       {item.foto_url && !brokenImages[item.id] ? (
-                        <img src={item.foto_url} alt={meta.paese || 'Passport'} referrerPolicy="no-referrer" onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))} className="w-full h-full object-cover transition-transform duration-150 group-hover:scale-[1.02]" />
+                        <img src={item.foto_url} alt={meta.paese || 'Passport'} referrerPolicy="no-referrer" onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))} className="w-full h-full object-cover object-center transition-transform duration-150 group-hover:scale-[1.02]" />
                       ) : (
                         <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
                           <BookOpen className="w-7 h-7 text-outline" aria-hidden="true" />
-                          <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '88:125'}</span>
+                          <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '4:5'}</span>
                         </div>
                       )}
                     </button>
                   ) : item.foto_url && !brokenImages[item.id] ? (
-                    <img src={item.foto_url} alt={meta.paese || 'Passport'} referrerPolicy="no-referrer" onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))} className="w-full h-full object-cover" />
+                    <img src={item.foto_url} alt={meta.paese || 'Passport'} referrerPolicy="no-referrer" onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))} className="w-full h-full object-cover object-center" />
                   ) : (
                     <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
                       <BookOpen className="w-7 h-7 text-outline" aria-hidden="true" />
-                      <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '88:125'}</span>
+                      <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '4:5'}</span>
                     </div>
                   )}
+                  <span className="pointer-events-none absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 max-w-[82%] px-2 py-0.5 rounded-full bg-black/65 border border-white/10 font-mono text-[11px] text-on-surface truncate">
+                    📸 {photographerName}
+                  </span>
                   {canDelete && (onDeleteRequest || onReplaceRequest) && (
                     <div className="absolute top-2 right-2 z-10 flex items-center gap-1.5">
                       {onReplaceRequest && (

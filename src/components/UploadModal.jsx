@@ -11,8 +11,10 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
   const [listboxOpen, setListboxOpen] = useState(false);
   const [rawFile, setRawFile] = useState(null);
   const [croppedFile, setCroppedFile] = useState(null);
+  const [ratioMode, setRatioMode] = useState('person');
   const [isCropping, setIsCropping] = useState(false);
   const [previewUrl, setPreviewUrl] = useState('');
+  const [nota, setNota] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
@@ -26,8 +28,10 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
       setListboxOpen(false);
       setRawFile(null);
       setCroppedFile(null);
+      setRatioMode('person');
       setIsCropping(false);
       setPreviewUrl('');
+      setNota('');
       setFeedback({ type: '', text: '' });
       setSubmitting(false);
     }
@@ -87,6 +91,7 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
     setSubmitting(true);
     setFeedback({ type: '', text: '' });
     const filePath = `${session.user.id}/${Date.now()}.jpg`;
+    const cleanNote = nota.trim();
 
     try {
       const { error: uploadErr } = await supabase.storage
@@ -97,7 +102,12 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
       const { data: { publicUrl } } = supabase.storage.from('copertine').getPublicUrl(filePath);
       const { error: insertErr } = await supabase
         .from('collezioni')
-        .insert({ user_id: session.user.id, passport_id: matched.id, foto_url: publicUrl });
+        .insert({
+          user_id: session.user.id,
+          passport_id: matched.id,
+          foto_url: publicUrl,
+          nota: cleanNote || null,
+        });
 
       if (insertErr) {
         await supabase.storage.from('copertine').remove([filePath]);
@@ -133,7 +143,11 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
           </button>
         </header>
 
-        <form onSubmit={handleSubmit} className="p-gutter-md sm:p-gutter-lg overflow-y-auto flex-1 flex flex-col gap-gutter-lg" noValidate>
+        <form onSubmit={handleSubmit} className="p-gutter-md sm:p-gutter-lg overflow-y-auto flex-1 flex flex-col gap-gutter-md" noValidate>
+          <div className="px-gutter-md py-gutter-sm rounded-sm bg-amber-400/10 border border-amber-400/50 text-amber-200 font-body text-body-sm leading-snug">
+            {t('authenticShotBanner')}
+          </div>
+
           <div ref={comboboxRef} className="relative flex flex-col gap-gutter-xs">
             <label htmlFor="country-search-input" className="font-label text-label-sm text-on-surface-variant">{t('countryLabel')}</label>
             <div className="relative flex items-center">
@@ -167,8 +181,9 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
             {isCropping && rawFile ? (
               <ImageCropper
                 file={rawFile}
-                onConfirm={(resultFile) => {
+                onConfirm={(resultFile, chosenRatio) => {
                   setCroppedFile(resultFile);
+                  if (chosenRatio) setRatioMode(chosenRatio);
                   setIsCropping(false);
                 }}
                 onCancel={() => {
@@ -179,13 +194,17 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-stretch">
                 <div className="sm:col-span-5 flex flex-col items-center justify-center gap-gutter-xs">
-                  <div className="w-full max-w-[140px] sm:max-w-[160px] aspect-[88/125] bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex flex-col items-center justify-center">
+                  <div
+                    className={`w-full max-w-[144px] sm:max-w-[164px] bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex flex-col items-center justify-center ${
+                      ratioMode === 'person' ? 'aspect-[4/5]' : 'aspect-[88/125]'
+                    }`}
+                  >
                     {previewUrl ? (
                       <img src={previewUrl} alt={t('coverLabel')} className="w-full h-full object-cover" />
                     ) : (
                       <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
                         <BookOpen className="w-6 h-6 text-outline" aria-hidden="true" />
-                        <span className="font-mono text-mono-sm text-outline">88:125</span>
+                        <span className="font-mono text-mono-sm text-outline">4:5</span>
                       </div>
                     )}
                   </div>
@@ -231,6 +250,21 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
                 </div>
               </div>
             )}
+          </div>
+
+          <div className="flex flex-col gap-gutter-xs">
+            <label htmlFor="shot-details-input" className="font-label text-label-sm text-on-surface-variant">
+              {t('shotDetailsLabel')}
+            </label>
+            <input
+              id="shot-details-input"
+              type="text"
+              maxLength={160}
+              value={nota}
+              onChange={(e) => setNota(e.target.value)}
+              placeholder={t('shotDetailsPlaceholder')}
+              className="w-full min-h-11 px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+            />
           </div>
 
           {feedback.text && <p role="alert" className={`font-body text-body-sm ${feedback.type === 'error' ? 'text-error' : 'text-primary'}`}>{feedback.text}</p>}

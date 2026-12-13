@@ -2,14 +2,17 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 
-const ASPECT_RATIO = 88 / 125;
+const RATIOS = {
+  person: 4 / 5,
+  cover: 88 / 125,
+};
 const MAX_EXPORT_WIDTH = 800;
-const EXPORT_QUALITY = 0.8;
+const EXPORT_QUALITY = 0.82;
 
-function getCropMetrics(natW, natH, frameW, zoom, offsetX, offsetY) {
+function getCropMetrics(natW, natH, frameW, aspectRatio, zoom, offsetX, offsetY) {
   const imgRatio = natW / natH;
-  const cropW1 = imgRatio > ASPECT_RATIO ? natH * ASPECT_RATIO : natW;
-  const cropH1 = imgRatio > ASPECT_RATIO ? natH : natW / ASPECT_RATIO;
+  const cropW1 = imgRatio > aspectRatio ? natH * aspectRatio : natW;
+  const cropH1 = imgRatio > aspectRatio ? natH : natW / aspectRatio;
   const sw = cropW1 / zoom;
   const sh = cropH1 / zoom;
   const scale = frameW > 0 ? frameW / sw : 1;
@@ -33,10 +36,13 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
   const imgRef = useRef(null);
   const dragRef = useRef(null);
 
+  const [ratioMode, setRatioMode] = useState('person');
   const [ready, setReady] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [exporting, setExporting] = useState(false);
+
+  const aspectRatio = RATIOS[ratioMode] || RATIOS.person;
 
   useEffect(() => {
     if (!file) return;
@@ -65,7 +71,7 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
 
     const rect = canvas.getBoundingClientRect();
     const cssW = rect.width || 240;
-    const cssH = cssW / ASPECT_RATIO;
+    const cssH = cssW / aspectRatio;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     if (canvas.width !== Math.round(cssW * dpr) || canvas.height !== Math.round(cssH * dpr)) {
@@ -80,6 +86,7 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
       img.naturalWidth,
       img.naturalHeight,
       cssW,
+      aspectRatio,
       zoom,
       offset.x,
       offset.y
@@ -89,7 +96,7 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
-  }, [ready, zoom, offset]);
+  }, [ready, aspectRatio, zoom, offset]);
 
   useEffect(() => {
     drawPreview();
@@ -100,6 +107,11 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [drawPreview]);
+
+  function handleRatioChange(nextMode) {
+    setRatioMode(nextMode);
+    setOffset({ x: 0, y: 0 });
+  }
 
   function handlePointerDown(e) {
     if (!ready) return;
@@ -126,6 +138,7 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
       img.naturalWidth,
       img.naturalHeight,
       cssW,
+      aspectRatio,
       zoom,
       nextX,
       nextY
@@ -150,6 +163,7 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
       img.naturalWidth,
       img.naturalHeight,
       cssW,
+      aspectRatio,
       nextZoom,
       offset.x,
       offset.y
@@ -169,13 +183,14 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
         img.naturalWidth,
         img.naturalHeight,
         cssW,
+        aspectRatio,
         zoom,
         offset.x,
         offset.y
       );
 
       const targetW = Math.max(1, Math.min(MAX_EXPORT_WIDTH, Math.round(sw)));
-      const targetH = Math.max(1, Math.round(targetW / ASPECT_RATIO));
+      const targetH = Math.max(1, Math.round(targetW / aspectRatio));
 
       const outCanvas = document.createElement('canvas');
       outCanvas.width = targetW;
@@ -194,7 +209,7 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
 
       const baseName = (file.name || 'passport').replace(/\.[^.]+$/, '');
       const croppedFile = new File([blob], `${baseName}.jpg`, { type: 'image/jpeg' });
-      onConfirm(croppedFile);
+      onConfirm(croppedFile, ratioMode);
     } finally {
       setExporting(false);
     }
@@ -204,7 +219,9 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
     <div className="p-gutter-md rounded-sm bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-md">
       <div className="flex items-start justify-between gap-gutter-sm">
         <div className="flex flex-col gap-0.5">
-          <span className="font-label text-label-lg text-on-surface">{t('cropTitle')}</span>
+          <span className="font-label text-label-lg text-on-surface">
+            {ratioMode === 'person' ? t('ratioPersonLabel') : t('ratioCoverLabel')}
+          </span>
           <span className="font-body text-body-sm text-on-surface-variant">{t('cropHint')}</span>
         </div>
         <button
@@ -217,8 +234,35 @@ export default function ImageCropper({ file, onConfirm, onCancel, cancelLabel })
         </button>
       </div>
 
+      <div role="group" aria-label="Formato ritaglio" className="grid grid-cols-2 gap-1 p-1 rounded-sm bg-surface-container border border-outline-variant">
+        <button
+          type="button"
+          onClick={() => handleRatioChange('person')}
+          aria-pressed={ratioMode === 'person'}
+          className={`px-gutter-sm py-1.5 min-h-[38px] rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change text-center ${
+            ratioMode === 'person' ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:text-on-surface'
+          }`}
+        >
+          {t('ratioPersonLabel')}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleRatioChange('cover')}
+          aria-pressed={ratioMode === 'cover'}
+          className={`px-gutter-sm py-1.5 min-h-[38px] rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change text-center ${
+            ratioMode === 'cover' ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:text-on-surface'
+          }`}
+        >
+          {t('ratioCoverLabel')}
+        </button>
+      </div>
+
       <div className="flex justify-center">
-        <div className="relative w-full max-w-[230px] aspect-[88/125] rounded-sm overflow-hidden border border-primary/70 bg-surface select-none">
+        <div
+          className={`relative w-full max-w-[240px] rounded-sm overflow-hidden border border-primary/70 bg-surface select-none ${
+            ratioMode === 'person' ? 'aspect-[4/5]' : 'aspect-[88/125]'
+          }`}
+        >
           <canvas
             ref={canvasRef}
             onPointerDown={handlePointerDown}

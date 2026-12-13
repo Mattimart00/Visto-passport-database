@@ -254,6 +254,7 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
           player={selectedPlayer}
           allCollections={allCollections}
           catalog={catalog}
+          profilesMap={profilesMap}
           myOwnedPassportIds={myOwnedPassportIds}
           currentUserId={currentUserId}
           onClose={() => setSelectedPlayer(null)}

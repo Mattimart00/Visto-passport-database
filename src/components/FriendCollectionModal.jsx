@@ -8,6 +8,7 @@ export default function FriendCollectionModal({
   player,
   allCollections,
   catalog,
+  profilesMap,
   myOwnedPassportIds,
   currentUserId,
   onClose,
@@ -75,6 +76,8 @@ export default function FriendCollectionModal({
               catalog={catalog}
               canDelete={false}
               onInspectItem={setLightboxItem}
+              profilesMap={profilesMap}
+              fallbackOwnerName={player.username}
               myOwnedPassportIds={isSelf ? undefined : myOwnedPassportIds}
               showMissingOnly={showMissingOnly}
               onToggleMissingOnly={isSelf ? undefined : setShowMissingOnly}

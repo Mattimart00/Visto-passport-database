@@ -44,6 +44,7 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
   const continentName = translateContinent(meta.continente);
   const captureDate = formatExactDate(item.created_at, language);
   const ownerLabel = ownerUsername || 'Giocatore';
+  const noteText = typeof item.nota === 'string' ? item.nota.trim() : '';
 
   return (
     <div
@@ -65,7 +66,7 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <div className="w-full max-w-[360px] aspect-[88/125] max-h-[62dvh] bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex items-center justify-center shadow-2xl">
+        <div className="w-full max-w-[380px] aspect-[4/5] max-h-[58dvh] bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex items-center justify-center shadow-2xl">
           {item.foto_url && !imgBroken ? (
             <img
               src={item.foto_url}
@@ -84,11 +85,21 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
 
         <div className="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/12 border border-amber-400/40 font-mono text-mono-sm text-amber-200">
+              <span>{t('shotByPrefix')}{ownerLabel}</span>
+            </span>
+            <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              {captureDate}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
             <div className="flex items-baseline gap-gutter-sm min-w-0">
               <h2 id="lightbox-country-title" className="font-headline text-headline-md text-on-surface truncate">
                 {countryName}
               </h2>
               <span className="font-mono text-mono-sm text-outline uppercase shrink-0">{isoCode}</span>
+              <span className="font-mono text-mono-sm text-on-surface-variant shrink-0">· {continentName}</span>
             </div>
             <div className="flex items-center gap-gutter-xs shrink-0" aria-label={`${t('rarity')} ${rarita}/4`}>
               {[1, 2, 3, 4].map((star) => (
@@ -101,13 +112,11 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
             </div>
           </div>
 
-          <div className="pt-gutter-xs border-t border-outline-variant flex flex-wrap items-center gap-x-gutter-sm gap-y-1 font-mono text-mono-sm text-on-surface-variant tabular-nums">
-            <span>{continentName}</span>
-            <span aria-hidden="true" className="text-outline">·</span>
-            <span>{t('ownerLabel')} <strong className="text-on-surface font-medium">{ownerLabel}</strong></span>
-            <span aria-hidden="true" className="text-outline">·</span>
-            <span>{captureDate}</span>
-          </div>
+          {noteText && (
+            <blockquote className="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant font-body text-body-sm italic text-on-surface">
+              «{noteText}»
+            </blockquote>
+          )}
         </div>
       </div>
     </div>

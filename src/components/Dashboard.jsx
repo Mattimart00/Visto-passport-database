@@ -39,7 +39,7 @@ export default function Dashboard({ session }) {
         supabase.from('catalogo_master').select('*').order('paese', { ascending: true }),
         supabase
           .from('collezioni')
-          .select('id, user_id, passport_id, foto_url, created_at, catalogo_master(*)')
+          .select('id, user_id, passport_id, foto_url, nota, created_at, catalogo_master(*)')
           .order('created_at', { ascending: false }),
         supabase.from('profili').select('id, username').order('username', { ascending: true }),
       ]);
@@ -226,6 +226,8 @@ export default function Dashboard({ session }) {
               onDeleteRequest={setDeleteTarget}
               onReplaceRequest={handleReplaceRequest}
               onInspectItem={setLightboxItem}
+              profilesMap={profilesMap}
+              fallbackOwnerName={currentUsername}
               ownershipBadges={ownershipBadges}
               emptyActionLabel={t('addPassport')}
               onEmptyAction={openModal}

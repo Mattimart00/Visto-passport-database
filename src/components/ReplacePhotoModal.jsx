@@ -9,6 +9,7 @@ export default function ReplacePhotoModal({ item, initialFile, session, onClose,
   const { t } = useLanguage();
   const [rawFile, setRawFile] = useState(initialFile || null);
   const [croppedFile, setCroppedFile] = useState(null);
+  const [ratioMode, setRatioMode] = useState('person');
   const [isCropping, setIsCropping] = useState(Boolean(initialFile));
   const [previewUrl, setPreviewUrl] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -18,6 +19,7 @@ export default function ReplacePhotoModal({ item, initialFile, session, onClose,
   useEffect(() => {
     setRawFile(initialFile || null);
     setCroppedFile(null);
+    setRatioMode('person');
     setIsCropping(Boolean(initialFile));
     setError('');
     setSubmitting(false);
@@ -135,8 +137,9 @@ export default function ReplacePhotoModal({ item, initialFile, session, onClose,
             <ImageCropper
               file={rawFile}
               cancelLabel={t('changePhoto')}
-              onConfirm={(resultFile) => {
+              onConfirm={(resultFile, chosenRatio) => {
                 setCroppedFile(resultFile);
+                if (chosenRatio) setRatioMode(chosenRatio);
                 setIsCropping(false);
               }}
               onCancel={() => pickerRef.current?.click()}
@@ -144,7 +147,11 @@ export default function ReplacePhotoModal({ item, initialFile, session, onClose,
           ) : (
             <div className="flex flex-col items-center gap-gutter-md">
               {previewUrl && (
-                <div className="w-full max-w-[180px] aspect-[88/125] rounded-sm overflow-hidden border border-outline-variant bg-surface-container-lowest">
+                <div
+                  className={`w-full max-w-[180px] rounded-sm overflow-hidden border border-outline-variant bg-surface-container-lowest ${
+                    ratioMode === 'person' ? 'aspect-[4/5]' : 'aspect-[88/125]'
+                  }`}
+                >
                   <img src={previewUrl} alt={countryName} className="w-full h-full object-cover" />
                 </div>
               )}
