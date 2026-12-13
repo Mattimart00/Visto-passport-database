@@ -1,16 +1,70 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, Trophy } from 'lucide-react';
+import { BookOpen, ChevronRight, Clock, Trophy } from 'lucide-react';
 import { buildPlayerRankings, CONTINENT_KEYS } from '../lib/scoring';
 import { useLanguage } from '../lib/i18n';
+import { computeUserAchievements } from '../utils/achievements';
+import { AchievementIcon } from './AchievementsBar';
 import FriendCollectionModal from './FriendCollectionModal';
+import LightboxModal from './LightboxModal';
+
+function formatRelativeTime(isoString, language) {
+  if (!isoString) return '';
+  const ts = new Date(isoString).getTime();
+  if (Number.isNaN(ts)) return '';
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  const isEn = language === 'en';
+
+  if (diffSec < 60) return isEn ? 'just now' : 'adesso';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return isEn ? `${diffMin} min ago` : `${diffMin} min fa`;
+  const diffHours = Math.floor(diffMin / 60);
+  if (diffHours < 24) {
+    return isEn
+      ? `${diffHours} ${diffHours === 1 ? 'hr' : 'hrs'} ago`
+      : `${diffHours} ${diffHours === 1 ? 'ora' : 'ore'} fa`;
+  }
+  const diffDays = Math.floor(diffHours / 24);
+  if (diffDays < 30) {
+    return isEn
+      ? `${diffDays} ${diffDays === 1 ? 'day' : 'days'} ago`
+      : `${diffDays} ${diffDays === 1 ? 'giorno' : 'giorni'} fa`;
+  }
+  const diffMonths = Math.floor(diffDays / 30);
+  if (diffMonths < 12) {
+    return isEn
+      ? `${diffMonths} ${diffMonths === 1 ? 'mo' : 'mos'} ago`
+      : `${diffMonths} ${diffMonths === 1 ? 'mese' : 'mesi'} fa`;
+  }
+  const diffYears = Math.floor(diffMonths / 12);
+  return isEn
+    ? `${diffYears} ${diffYears === 1 ? 'yr' : 'yrs'} ago`
+    : `${diffYears} ${diffYears === 1 ? 'anno' : 'anni'} fa`;
+}
 
 export default function Leaderboard({ profiles, allCollections, catalog, currentUserId, loading }) {
   const { language, t, translateContinent } = useLanguage();
   const [rankingMode, setRankingMode] = useState('points');
   const [selectedPlayer, setSelectedPlayer] = useState(null);
+  const [lightboxEntry, setLightboxEntry] = useState(null);
+
+  const profilesMap = useMemo(
+    () => new Map(profiles.map((p) => [p.id, p.username || 'Giocatore'])),
+    [profiles]
+  );
+
+  const recentCaptures = useMemo(() => {
+    return [...allCollections]
+      .filter((entry) => entry?.created_at)
+      .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+      .slice(0, 5);
+  }, [allCollections]);
 
   const rankings = useMemo(() => {
-    const players = buildPlayerRankings(profiles, allCollections);
+    const players = buildPlayerRankings(profiles, allCollections).map((player) => ({
+      ...player,
+      unlockedBadges: computeUserAchievements(player.id, allCollections).filter((b) => b.unlocked),
+    }));
+
     return players.sort((a, b) => {
       if (rankingMode === 'count') {
         if (b.count !== a.count) return b.count - a.count;
@@ -35,6 +89,64 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
 
   return (
     <div className="flex flex-col gap-gutter-lg">
+      {!loading && recentCaptures.length > 0 && (
+        <section aria-label={t('recentCapturesTitle')} className="w-full bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+          <div className="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <h2 className="font-title text-title-md text-on-surface flex items-center gap-gutter-xs">
+              <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+              <span>{t('recentCapturesTitle')}</span>
+            </h2>
+            <span className="font-mono text-mono-sm text-outline tabular-nums">
+              {recentCaptures.length} {t('recentCountLabel')}
+            </span>
+          </div>
+
+          <ul className="divide-y divide-outline-variant">
+            {recentCaptures.map((entry) => {
+              const meta = entry.catalogo_master || {};
+              const ownerName = profilesMap.get(entry.user_id) || 'Giocatore';
+              const countryName = meta.paese || 'Passaporto';
+              const rarita = Math.max(1, Math.min(4, Number(meta.rarita || 1)));
+              const relTime = formatRelativeTime(entry.created_at, language);
+
+              return (
+                <li key={entry.id}>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxEntry({ item: entry, ownerUsername: ownerName })}
+                    className="w-full px-gutter-md py-gutter-sm min-h-[48px] flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                  >
+                    <div className="flex items-center gap-gutter-sm min-w-0">
+                      <div className="w-7 aspect-[88/125] rounded-sm overflow-hidden bg-surface-container-lowest border border-outline-variant flex items-center justify-center shrink-0">
+                        {entry.foto_url ? (
+                          <img
+                            src={entry.foto_url}
+                            alt={countryName}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <BookOpen className="w-3.5 h-3.5 text-outline" aria-hidden="true" />
+                        )}
+                      </div>
+                      <p className="font-body text-body-sm text-on-surface truncate">
+                        <strong className="font-semibold text-on-surface">{ownerName}</strong>{' '}
+                        <span className="text-on-surface-variant">{t('capturedVerb')}</span>{' '}
+                        <strong className="font-semibold text-primary">{countryName}</strong>{' '}
+                        <span className="font-mono text-mono-sm text-outline">({rarita}★)</span>
+                      </p>
+                    </div>
+                    <span className="font-mono text-mono-sm text-outline whitespace-nowrap shrink-0 tabular-nums">
+                      {relTime}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
       <section className="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-gutter-xs">
           <h2 className="font-headline text-headline-md text-on-surface flex items-center gap-gutter-sm">
@@ -99,9 +211,18 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
                     #{index + 1}
                   </span>
                   <div className="flex flex-col gap-gutter-xs min-w-0">
-                    <div className="flex items-center gap-gutter-sm">
+                    <div className="flex flex-wrap items-center gap-gutter-sm">
                       <span className="font-title text-title-md text-on-surface truncate">{player.username}</span>
                       {isMe && <span className="font-mono text-mono-sm text-primary uppercase shrink-0">{t('youTag')}</span>}
+                      {player.unlockedBadges.length > 0 && (
+                        <span className="inline-flex items-center gap-1 shrink-0" aria-label={`${player.unlockedBadges.length} ${t('unlockedBadgesLabel')}`}>
+                          {player.unlockedBadges.map((badge) => (
+                            <span key={badge.id} title={`${t(badge.titleKey)} — ${t(badge.descKey)}`} className="text-amber-400">
+                              <AchievementIcon iconKey={badge.iconKey} className="w-3.5 h-3.5" />
+                            </span>
+                          ))}
+                        </span>
+                      )}
                     </div>
                     <div className="flex items-center gap-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
                       <span>{player.score} pt</span>
@@ -138,6 +259,12 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
           onClose={() => setSelectedPlayer(null)}
         />
       )}
+
+      <LightboxModal
+        item={lightboxEntry?.item || null}
+        ownerUsername={lightboxEntry?.ownerUsername}
+        onClose={() => setLightboxEntry(null)}
+      />
     </div>
   );
 }

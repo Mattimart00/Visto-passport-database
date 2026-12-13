@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, BookOpen, Search, Star, Trash2 } from 'lucide-react';
+import { ArrowUpDown, BookOpen, Camera, Search, Star, Trash2 } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
 
 const DEFAULT_CONTINENTS = ['Africa', 'Asia', 'Europa', 'Nord America', 'Oceania', 'Sud America'];
@@ -10,6 +10,8 @@ export default function PassportGrid({
   loading = false,
   canDelete = false,
   onDeleteRequest,
+  onReplaceRequest,
+  onInspectItem,
   ownershipBadges,
   myOwnedPassportIds,
   showMissingOnly = false,
@@ -142,7 +144,23 @@ export default function PassportGrid({
             return (
               <article key={item.id} className={`bg-surface-container-low border rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change ${isMissingFromMe ? 'border-primary' : 'border-outline-variant hover:border-outline'}`}>
                 <div className="relative w-full aspect-[88/125] bg-surface-container-lowest border-b border-outline-variant overflow-hidden flex items-center justify-center">
-                  {item.foto_url && !brokenImages[item.id] ? (
+                  {onInspectItem ? (
+                    <button
+                      type="button"
+                      onClick={() => onInspectItem(item)}
+                      aria-label={`${t('inspectPassport')} ${meta.paese || ''}`}
+                      className="group w-full h-full flex items-center justify-center cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    >
+                      {item.foto_url && !brokenImages[item.id] ? (
+                        <img src={item.foto_url} alt={meta.paese || 'Passport'} referrerPolicy="no-referrer" onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))} className="w-full h-full object-cover transition-transform duration-150 group-hover:scale-[1.02]" />
+                      ) : (
+                        <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
+                          <BookOpen className="w-7 h-7 text-outline" aria-hidden="true" />
+                          <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '88:125'}</span>
+                        </div>
+                      )}
+                    </button>
+                  ) : item.foto_url && !brokenImages[item.id] ? (
                     <img src={item.foto_url} alt={meta.paese || 'Passport'} referrerPolicy="no-referrer" onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))} className="w-full h-full object-cover" />
                   ) : (
                     <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
@@ -150,10 +168,30 @@ export default function PassportGrid({
                       <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '88:125'}</span>
                     </div>
                   )}
-                  {canDelete && onDeleteRequest && (
-                    <button type="button" onClick={() => onDeleteRequest(item)} aria-label={`${t('delete')} ${meta.paese || ''}`} className="absolute top-2 right-2 inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-surface-container-lowest/85 border border-outline-variant text-on-surface-variant hover:text-error hover:border-error transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                      <Trash2 className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                  {canDelete && (onDeleteRequest || onReplaceRequest) && (
+                    <div className="absolute top-2 right-2 z-10 flex items-center gap-1.5">
+                      {onReplaceRequest && (
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); onReplaceRequest(item); }}
+                          title={t('replacePhoto')}
+                          aria-label={`${t('replacePhoto')} ${meta.paese || ''}`}
+                          className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-surface-container-lowest/85 border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          <Camera className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      )}
+                      {onDeleteRequest && (
+                        <button
+                          type="button"
+                          onClick={(e) => { e.stopPropagation(); onDeleteRequest(item); }}
+                          aria-label={`${t('delete')} ${meta.paese || ''}`}
+                          className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-surface-container-lowest/85 border border-outline-variant text-on-surface-variant hover:text-error hover:border-error transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        >
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
                 <div className="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">

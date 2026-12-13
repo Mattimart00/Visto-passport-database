@@ -1,27 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import imageCompression from 'browser-image-compression';
-import { BookOpen, ChevronDown, Search, Upload, X } from 'lucide-react';
+import { BookOpen, ChevronDown, Crop, Search, Upload, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
+import ImageCropper from './ImageCropper';
 
 export default function UploadModal({ isOpen, onClose, catalog, catalogLoading = false, session, onSuccess }) {
   const { t, translateContinent } = useLanguage();
   const [searchText, setSearchText] = useState('');
   const [selectedPassport, setSelectedPassport] = useState(null);
   const [listboxOpen, setListboxOpen] = useState(false);
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [rawFile, setRawFile] = useState(null);
+  const [croppedFile, setCroppedFile] = useState(null);
+  const [isCropping, setIsCropping] = useState(false);
   const [previewUrl, setPreviewUrl] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
   const comboboxRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) {
       setSearchText('');
       setSelectedPassport(null);
       setListboxOpen(false);
-      setSelectedFile(null);
+      setRawFile(null);
+      setCroppedFile(null);
+      setIsCropping(false);
       setPreviewUrl('');
       setFeedback({ type: '', text: '' });
       setSubmitting(false);
@@ -29,11 +34,14 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
   }, [isOpen]);
 
   useEffect(() => {
-    if (!selectedFile) { setPreviewUrl(''); return; }
-    const url = URL.createObjectURL(selectedFile);
+    if (!croppedFile) {
+      setPreviewUrl('');
+      return;
+    }
+    const url = URL.createObjectURL(croppedFile);
     setPreviewUrl(url);
     return () => URL.revokeObjectURL(url);
-  }, [selectedFile]);
+  }, [croppedFile]);
 
   useEffect(() => {
     const onOutside = (e) => comboboxRef.current && !comboboxRef.current.contains(e.target) && setListboxOpen(false);
@@ -64,7 +72,9 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
       setFeedback({ type: 'error', text: t('errInvalidImage') });
       return;
     }
-    setSelectedFile(file);
+    setRawFile(file);
+    setCroppedFile(null);
+    setIsCropping(true);
     setFeedback({ type: '', text: '' });
   };
 
@@ -72,17 +82,16 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
     e.preventDefault();
     const matched = selectedPassport || catalog.find((c) => c.paese?.toLowerCase() === searchText.trim().toLowerCase());
     if (!matched) return setFeedback({ type: 'error', text: t('errSelectCountry') });
-    if (!selectedFile) return setFeedback({ type: 'error', text: t('errSelectCover') });
+    if (!croppedFile) return setFeedback({ type: 'error', text: t('errSelectCover') });
 
     setSubmitting(true);
     setFeedback({ type: '', text: '' });
     const filePath = `${session.user.id}/${Date.now()}.jpg`;
 
     try {
-      const compressed = await imageCompression(selectedFile, { maxSizeMB: 0.3, maxWidthOrHeight: 1200, useWebWorker: true, fileType: 'image/jpeg' });
       const { error: uploadErr } = await supabase.storage
         .from('copertine')
-        .upload(filePath, compressed, { contentType: 'image/jpeg', upsert: false });
+        .upload(filePath, croppedFile, { contentType: 'image/jpeg', upsert: false });
       if (uploadErr) throw uploadErr;
 
       const { data: { publicUrl } } = supabase.storage.from('copertine').getPublicUrl(filePath);
@@ -154,29 +163,74 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
 
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm text-on-surface-variant">{t('coverLabel')}</span>
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-stretch">
-              <div className="sm:col-span-5 flex flex-col items-center justify-center">
-                <div className="w-full max-w-[140px] sm:max-w-[160px] aspect-[88/125] bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex flex-col items-center justify-center">
-                  {previewUrl ? (
-                    <img src={previewUrl} alt={t('coverLabel')} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
-                      <BookOpen className="w-6 h-6 text-outline" aria-hidden="true" />
-                      <span className="font-mono text-mono-sm text-outline">88:125</span>
-                    </div>
+
+            {isCropping && rawFile ? (
+              <ImageCropper
+                file={rawFile}
+                onConfirm={(resultFile) => {
+                  setCroppedFile(resultFile);
+                  setIsCropping(false);
+                }}
+                onCancel={() => {
+                  setIsCropping(false);
+                  if (!croppedFile) setRawFile(null);
+                }}
+              />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-stretch">
+                <div className="sm:col-span-5 flex flex-col items-center justify-center gap-gutter-xs">
+                  <div className="w-full max-w-[140px] sm:max-w-[160px] aspect-[88/125] bg-surface-container-lowest border border-outline-variant rounded-sm overflow-hidden flex flex-col items-center justify-center">
+                    {previewUrl ? (
+                      <img src={previewUrl} alt={t('coverLabel')} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs">
+                        <BookOpen className="w-6 h-6 text-outline" aria-hidden="true" />
+                        <span className="font-mono text-mono-sm text-outline">88:125</span>
+                      </div>
+                    )}
+                  </div>
+                  {rawFile && croppedFile && (
+                    <button
+                      type="button"
+                      onClick={() => setIsCropping(true)}
+                      className="inline-flex items-center gap-1 px-gutter-sm min-h-9 rounded-sm bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant hover:text-on-surface hover:border-outline"
+                    >
+                      <Crop className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{t('editCrop')}</span>
+                    </button>
                   )}
                 </div>
+
+                <div className="sm:col-span-7 flex flex-col">
+                  <label
+                    htmlFor="cover-file-input"
+                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                    onDragLeave={() => setIsDragging(false)}
+                    onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files?.[0]) handleFileSelect(e.dataTransfer.files[0]); }}
+                    className={`flex-1 min-h-[140px] sm:min-h-[180px] border border-dashed rounded-sm p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change focus-within:ring-2 focus-within:ring-primary ${isDragging ? 'border-primary bg-surface-container' : 'bg-surface-container-lowest border-outline hover:border-primary'}`}
+                  >
+                    <Upload className="w-7 h-7 text-primary" aria-hidden="true" />
+                    <span className="font-label text-label-lg text-on-surface">
+                      {croppedFile ? t('changePhoto') : t('dragImage')}
+                    </span>
+                    <span className="font-body text-body-sm text-on-surface-variant">{t('browseImage')}</span>
+                    {croppedFile && <span className="font-mono text-mono-sm text-outline max-w-full truncate">{croppedFile.name}</span>}
+                    <input
+                      ref={fileInputRef}
+                      id="cover-file-input"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const chosen = e.target.files?.[0];
+                        e.target.value = '';
+                        if (chosen) handleFileSelect(chosen);
+                      }}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
               </div>
-              <div className="sm:col-span-7 flex flex-col">
-                <label htmlFor="cover-file-input" onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }} onDragLeave={() => setIsDragging(false)} onDrop={(e) => { e.preventDefault(); setIsDragging(false); if (e.dataTransfer.files?.[0]) handleFileSelect(e.dataTransfer.files[0]); }} className={`flex-1 min-h-[140px] sm:min-h-[180px] border border-dashed rounded-sm p-gutter-md sm:p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change ease-state-change focus-within:ring-2 focus-within:ring-primary ${isDragging ? 'border-primary bg-surface-container' : 'bg-surface-container-lowest border-outline hover:border-primary'}`}>
-                  <Upload className="w-7 h-7 text-primary" aria-hidden="true" />
-                  <span className="font-label text-label-lg text-on-surface">{t('dragImage')}</span>
-                  <span className="font-body text-body-sm text-on-surface-variant">{t('browseImage')}</span>
-                  {selectedFile && <span className="font-mono text-mono-sm text-outline max-w-full truncate">{selectedFile.name}</span>}
-                  <input id="cover-file-input" type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && handleFileSelect(e.target.files[0])} className="sr-only" />
-                </label>
-              </div>
-            </div>
+            )}
           </div>
 
           {feedback.text && <p role="alert" className={`font-body text-body-sm ${feedback.type === 'error' ? 'text-error' : 'text-primary'}`}>{feedback.text}</p>}
@@ -185,7 +239,7 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
             <button type="button" onClick={onClose} disabled={submitting} className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-outline hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
               <span>{t('close')}</span>
             </button>
-            <button type="submit" disabled={submitting} className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container hover:border-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 disabled:cursor-not-allowed">
+            <button type="submit" disabled={submitting || isCropping} className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-11 rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container hover:border-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-60 disabled:cursor-not-allowed">
               <span>{submitting ? t('saving') : t('saveToCollection')}</span>
             </button>
           </footer>

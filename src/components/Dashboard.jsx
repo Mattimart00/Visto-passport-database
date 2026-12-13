@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { LogOut, Plus, Settings } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Loader2, LogOut, Plus, Settings } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { extractStoragePath } from '../lib/scoring';
 import { LanguageToggle, useLanguage } from '../lib/i18n';
@@ -7,6 +7,12 @@ import PassportGrid from './PassportGrid';
 import Leaderboard from './Leaderboard';
 import UploadModal from './UploadModal';
 import AccountSettingsModal from './AccountSettingsModal';
+import ReplacePhotoModal from './ReplacePhotoModal';
+import { HeaderPWAInstallButton } from './PWAInstallButton';
+import AchievementsBar from './AchievementsBar';
+import LightboxModal from './LightboxModal';
+
+const GlobeView = lazy(() => import('./GlobeView'));
 
 export default function Dashboard({ session }) {
   const { t } = useLanguage();
@@ -20,6 +26,10 @@ export default function Dashboard({ session }) {
   const [isAccountOpen, setIsAccountOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [replaceState, setReplaceState] = useState(null);
+  const [lightboxItem, setLightboxItem] = useState(null);
+  const replacePickerRef = useRef(null);
+  const pendingReplaceItemRef = useRef(null);
 
   const fetchData = useCallback(async () => {
     setLoading(true);
@@ -110,6 +120,35 @@ export default function Dashboard({ session }) {
     }
   }
 
+  function handleReplaceRequest(item) {
+    pendingReplaceItemRef.current = item;
+    if (replacePickerRef.current) {
+      replacePickerRef.current.value = '';
+      replacePickerRef.current.click();
+    } else {
+      setReplaceState({ item, file: null });
+    }
+  }
+
+  function handleReplaceFilePicked(e) {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    const item = pendingReplaceItemRef.current;
+    pendingReplaceItemRef.current = null;
+    if (!file || !item) return;
+    if (!file.type.startsWith('image/')) {
+      setFetchError(t('errInvalidImage'));
+      return;
+    }
+    setReplaceState({ item, file });
+  }
+
+  function handlePhotoReplaced(collectionId, newFotoUrl) {
+    setAllCollections((prev) =>
+      prev.map((entry) => (entry.id === collectionId ? { ...entry, foto_url: newFotoUrl } : entry))
+    );
+  }
+
   return (
     <div className="min-h-screen w-full bg-surface flex flex-col overflow-x-hidden">
       <header className="w-full bg-surface-container-low border-b border-outline-variant">
@@ -121,6 +160,7 @@ export default function Dashboard({ session }) {
             </div>
 
             <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm lg:hidden">
+              <HeaderPWAInstallButton />
               <LanguageToggle />
               <button type="button" onClick={() => setIsAccountOpen(true)} aria-label={t('accountSettings')} className="inline-flex items-center gap-gutter-xs px-gutter-sm min-h-[44px] sm:min-h-[40px] rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-outline transition-colors">
                 <span className="font-mono text-mono-sm max-w-[96px] truncate">{currentUsername}</span>
@@ -141,9 +181,13 @@ export default function Dashboard({ session }) {
               <button type="button" onClick={() => setActiveTab('leaderboard')} className={`flex-1 sm:flex-none min-h-[40px] sm:min-h-[34px] px-gutter-md py-1.5 rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap ${activeTab === 'leaderboard' ? 'bg-surface-container-high text-primary' : 'text-on-surface-variant hover:text-on-surface'}`}>
                 {t('tabLeaderboard')}
               </button>
+              <button type="button" onClick={() => setActiveTab('globe')} className={`flex-1 sm:flex-none min-h-[40px] sm:min-h-[34px] px-gutter-md py-1.5 rounded-sm font-label text-label-sm transition-colors duration-state-change ease-state-change whitespace-nowrap ${activeTab === 'globe' ? 'bg-surface-container-high text-primary' : 'text-on-surface-variant hover:text-on-surface'}`}>
+                {t('tabGlobe')}
+              </button>
             </nav>
 
             <div className="hidden lg:flex items-center gap-gutter-sm">
+              <HeaderPWAInstallButton />
               <LanguageToggle />
               <button type="button" onClick={() => setIsAccountOpen(true)} aria-label={t('accountSettings')} className="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 min-h-[40px] rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-outline hover:bg-surface-container transition-colors">
                 <span className="font-mono text-mono-sm max-w-[140px] truncate">{currentUsername}</span>
@@ -172,18 +216,39 @@ export default function Dashboard({ session }) {
         )}
 
         {activeTab === 'collection' ? (
-          <PassportGrid
-            items={myCollection}
-            catalog={catalog}
-            loading={loading}
-            canDelete
-            onDeleteRequest={setDeleteTarget}
-            ownershipBadges={ownershipBadges}
-            emptyActionLabel={t('addPassport')}
-            onEmptyAction={openModal}
-          />
-        ) : (
+          <>
+            {!loading && <AchievementsBar userId={session.user.id} allCollections={allCollections} />}
+            <PassportGrid
+              items={myCollection}
+              catalog={catalog}
+              loading={loading}
+              canDelete
+              onDeleteRequest={setDeleteTarget}
+              onReplaceRequest={handleReplaceRequest}
+              onInspectItem={setLightboxItem}
+              ownershipBadges={ownershipBadges}
+              emptyActionLabel={t('addPassport')}
+              onEmptyAction={openModal}
+            />
+          </>
+        ) : activeTab === 'leaderboard' ? (
           <Leaderboard profiles={profiles} allCollections={allCollections} catalog={catalog} currentUserId={session.user.id} loading={loading} />
+        ) : (
+          <Suspense
+            fallback={
+              <div className="w-full h-[64dvh] min-h-[440px] max-h-[680px] bg-[#0b1120] border border-outline-variant rounded flex flex-col items-center justify-center gap-gutter-sm">
+                <Loader2 className="w-7 h-7 text-primary animate-spin" aria-hidden="true" />
+                <p className="font-mono text-mono-sm text-on-surface-variant">{t('globeLoading')}</p>
+              </div>
+            }
+          >
+            <GlobeView
+              allCollections={allCollections}
+              catalog={catalog}
+              profiles={profiles}
+              currentUserId={session.user.id}
+            />
+          </Suspense>
         )}
       </main>
 
@@ -194,9 +259,31 @@ export default function Dashboard({ session }) {
         </button>
       </div>
 
+      <input
+        ref={replacePickerRef}
+        type="file"
+        accept="image/*"
+        onChange={handleReplaceFilePicked}
+        className="sr-only"
+      />
+
       <UploadModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} catalog={catalog} catalogLoading={loading} session={session} onSuccess={fetchData} />
 
+      <ReplacePhotoModal
+        item={replaceState?.item || null}
+        initialFile={replaceState?.file || null}
+        session={session}
+        onClose={() => setReplaceState(null)}
+        onSuccess={handlePhotoReplaced}
+      />
+
       <AccountSettingsModal isOpen={isAccountOpen} onClose={() => setIsAccountOpen(false)} session={session} currentUsername={currentUsername} hasProfile={hasProfile} myCollection={myCollection} onUsernameUpdated={handleUsernameUpdated} />
+
+      <LightboxModal
+        item={lightboxItem}
+        ownerUsername={currentUsername}
+        onClose={() => setLightboxItem(null)}
+      />
 
       {deleteTarget && (
         <div className="fixed inset-0 z-40 bg-surface-container-lowest/85 flex items-center justify-center p-gutter-md">

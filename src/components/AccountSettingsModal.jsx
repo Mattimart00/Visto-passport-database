@@ -3,6 +3,7 @@ import { AlertTriangle, Check, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { extractStoragePath } from '../lib/scoring';
 import { useLanguage } from '../lib/i18n';
+import { AccountPWASection } from './PWAInstallButton';
 
 export default function AccountSettingsModal({
   isOpen,
@@ -150,6 +151,8 @@ export default function AccountSettingsModal({
               </p>
             )}
           </form>
+
+          <AccountPWASection />
 
           <section className="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-sm">
             <span className="font-mono text-mono-sm text-error uppercase">{t('dangerZone')}</span>
