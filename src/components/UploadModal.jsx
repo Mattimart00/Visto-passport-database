@@ -3,6 +3,7 @@ import { BookOpen, ChevronDown, Crop, Search, Upload, X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useLanguage } from '../lib/i18n';
 import ImageCropper from './ImageCropper';
+import CountryFlag from './CountryFlag';
 
 export default function UploadModal({ isOpen, onClose, catalog, catalogLoading = false, session, onSuccess }) {
   const { t, translateContinent } = useLanguage();
@@ -131,8 +132,8 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
   }
 
   return (
-    <div className="fixed inset-0 z-20 bg-surface-container-lowest/85 flex items-center justify-center p-gutter-sm sm:p-gutter-lg">
-      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" className="w-full max-w-[560px] max-h-[92dvh] bg-surface-container-low border border-outline-variant rounded flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-20 bg-black/60 flex items-center justify-center p-gutter-sm sm:p-gutter-lg">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" className="w-full max-w-[560px] max-h-[92dvh] theme-modal-surface border border-outline-variant rounded flex flex-col overflow-hidden shadow-2xl">
         <header className="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md shrink-0">
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-mono text-mono-sm text-outline uppercase">{t('newPassportTag')}</span>
@@ -144,21 +145,27 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
         </header>
 
         <form onSubmit={handleSubmit} className="p-gutter-md sm:p-gutter-lg overflow-y-auto flex-1 flex flex-col gap-gutter-md" noValidate>
-          <div className="px-gutter-md py-gutter-sm rounded-sm bg-amber-400/10 border border-amber-400/50 text-amber-200 font-body text-body-sm leading-snug">
+          <div className="gold-callout px-gutter-md py-gutter-sm rounded-sm border font-body text-body-sm leading-snug">
             {t('authenticShotBanner')}
           </div>
 
           <div ref={comboboxRef} className="relative flex flex-col gap-gutter-xs">
             <label htmlFor="country-search-input" className="font-label text-label-sm text-on-surface-variant">{t('countryLabel')}</label>
             <div className="relative flex items-center">
-              <Search className="w-[18px] h-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true" />
+              {selectedPassport?.codice_iso ? (
+                <span className="absolute left-3 pointer-events-none flex items-center">
+                  <CountryFlag isoCode={selectedPassport.codice_iso} />
+                </span>
+              ) : (
+                <Search className="w-[18px] h-[18px] text-outline absolute left-3 pointer-events-none" aria-hidden="true" />
+              )}
               <input id="country-search-input" type="text" role="combobox" aria-expanded={listboxOpen} aria-controls="country-listbox" aria-autocomplete="list" placeholder={t('countryPlaceholder')} autoComplete="off" value={searchText} onFocus={() => setListboxOpen(true)} onChange={(e) => { setSearchText(e.target.value); setSelectedPassport(null); setListboxOpen(true); }} className="w-full min-h-11 pl-10 pr-10 py-gutter-sm rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-body text-body-md transition-colors duration-state-change ease-state-change hover:border-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
               <button type="button" onClick={() => setListboxOpen((p) => !p)} aria-label={t('openCountryList')} className="absolute right-1 inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                 <ChevronDown className="w-[18px] h-[18px]" aria-hidden="true" />
               </button>
             </div>
             {listboxOpen && (
-              <ul id="country-listbox" role="listbox" className="absolute top-full left-0 right-0 mt-1 z-30 max-h-48 overflow-y-auto bg-surface-container border border-outline-variant rounded-sm py-gutter-xs">
+              <ul id="country-listbox" role="listbox" className="absolute top-full left-0 right-0 mt-1 z-30 max-h-48 overflow-y-auto theme-modal-surface border border-outline-variant rounded-sm py-gutter-xs shadow-xl">
                 {catalogLoading ? (
                   <li className="px-gutter-md py-gutter-sm font-body text-body-sm text-outline">{t('loadingCountries')}</li>
                 ) : catalog.length === 0 ? (
@@ -166,9 +173,12 @@ export default function UploadModal({ isOpen, onClose, catalog, catalogLoading =
                 ) : filteredCountries.length === 0 ? (
                   <li className="px-gutter-md py-gutter-sm font-body text-body-sm text-outline">{t('noCountryFound')}</li>
                 ) : filteredCountries.map((country) => (
-                  <li key={country.id} role="option" aria-selected={selectedPassport?.id === country.id} onMouseDown={(e) => { e.preventDefault(); setSelectedPassport(country); setSearchText(country.paese); setListboxOpen(false); setFeedback({ type: '', text: '' }); }} className="px-gutter-md py-gutter-sm min-h-11 flex items-center justify-between cursor-pointer font-body text-body-md text-on-surface hover:bg-surface-container-high">
-                    <span>{country.paese}</span>
-                    <span className="font-mono text-mono-sm text-outline">{translateContinent(country.continente)}</span>
+                  <li key={country.id} role="option" aria-selected={selectedPassport?.id === country.id} onMouseDown={(e) => { e.preventDefault(); setSelectedPassport(country); setSearchText(country.paese); setListboxOpen(false); setFeedback({ type: '', text: '' }); }} className="px-gutter-md py-gutter-sm min-h-11 flex items-center justify-between gap-gutter-sm cursor-pointer font-body text-body-md text-on-surface hover:bg-surface-container-high">
+                    <span className="flex items-center gap-gutter-sm min-w-0">
+                      <CountryFlag isoCode={country.codice_iso} />
+                      <span className="truncate">{country.paese}</span>
+                    </span>
+                    <span className="font-mono text-mono-sm text-outline shrink-0">{translateContinent(country.continente)}</span>
                   </li>
                 ))}
               </ul>

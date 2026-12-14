@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, Star, X } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
+import CountryFlag from './CountryFlag';
 
 function formatExactDate(isoString, language) {
   if (!isoString) return '—';
@@ -49,7 +50,7 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
   return (
     <div
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
-      className="fixed inset-0 z-50 bg-surface-container-lowest/92 backdrop-blur-xs flex items-center justify-center p-gutter-md sm:p-gutter-xl"
+      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-gutter-md sm:p-gutter-xl"
     >
       <div
         role="dialog"
@@ -61,19 +62,19 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
           type="button"
           onClick={onClose}
           aria-label={t('closePreview')}
-          className="self-end inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface hover:border-outline hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="self-end inline-flex items-center justify-center w-11 h-11 sm:w-10 sm:h-10 rounded-sm theme-modal-surface border border-outline-variant text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
-        <div className="w-full max-w-[380px] aspect-[4/5] max-h-[58dvh] bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex items-center justify-center shadow-2xl">
+        <div className="w-full max-w-[380px] aspect-[4/5] max-h-[58dvh] bg-black/90 border border-outline-variant rounded overflow-hidden flex items-center justify-center shadow-2xl">
           {item.foto_url && !imgBroken ? (
             <img
               src={item.foto_url}
               alt={countryName}
               referrerPolicy="no-referrer"
               onError={() => setImgBroken(true)}
-              className="w-full h-full object-contain bg-surface-container-lowest"
+              className="w-full h-full object-contain"
             />
           ) : (
             <div className="p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
@@ -83,9 +84,9 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
           )}
         </div>
 
-        <div className="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <div className="w-full theme-modal-surface border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm shadow-xl">
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-400/12 border border-amber-400/40 font-mono text-mono-sm text-amber-200">
+            <span className="gold-callout inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border font-mono text-mono-sm">
               <span>{t('shotByPrefix')}{ownerLabel}</span>
             </span>
             <span className="font-mono text-mono-sm text-on-surface-variant tabular-nums">
@@ -94,7 +95,8 @@ export default function LightboxModal({ item, ownerUsername, onClose }) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
-            <div className="flex items-baseline gap-gutter-sm min-w-0">
+            <div className="flex items-center gap-gutter-sm min-w-0">
+              <CountryFlag isoCode={meta.codice_iso} />
               <h2 id="lightbox-country-title" className="font-headline text-headline-md text-on-surface truncate">
                 {countryName}
               </h2>

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpDown, BookOpen, Camera, Search, Star, Trash2 } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
+import CountryFlag from './CountryFlag';
 
 const DEFAULT_CONTINENTS = ['Africa', 'Asia', 'Europa', 'Nord America', 'Oceania', 'Sud America'];
 
@@ -71,7 +72,7 @@ export default function PassportGrid({
 
   return (
     <div className="flex flex-col gap-gutter-lg">
-      <section aria-label={t('searchCountry')} className="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+      <section aria-label={t('searchCountry')} className="w-full bg-surface-container-low theme-glass-panel border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-gutter-sm sm:gap-gutter-md items-end">
           <label className="col-span-2 md:col-span-5 flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm text-on-surface-variant">{t('searchCountry')}</span>
@@ -146,7 +147,7 @@ export default function PassportGrid({
             const photographerName = profilesMap?.get(item.user_id) || fallbackOwnerName || 'Giocatore';
 
             return (
-              <article key={item.id} className={`bg-surface-container-low border rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change ${isMissingFromMe ? 'border-primary' : 'border-outline-variant hover:border-outline'}`}>
+              <article key={item.id} className={`bg-surface-container-low theme-glass-panel border rounded overflow-hidden flex flex-col transition-colors duration-state-change ease-state-change ${isMissingFromMe ? 'border-primary' : 'border-outline-variant hover:border-outline'}`}>
                 <div className="relative w-full aspect-[4/5] bg-surface-container-lowest border-b border-outline-variant overflow-hidden flex items-center justify-center">
                   {onInspectItem ? (
                     <button
@@ -172,7 +173,7 @@ export default function PassportGrid({
                       <span className="font-mono text-mono-sm text-outline">{meta.codice_iso || '4:5'}</span>
                     </div>
                   )}
-                  <span className="pointer-events-none absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 max-w-[82%] px-2 py-0.5 rounded-full bg-black/65 border border-white/10 font-mono text-[11px] text-on-surface truncate">
+                  <span className="pointer-events-none absolute bottom-2 left-2 z-10 inline-flex items-center gap-1 max-w-[82%] px-2 py-0.5 rounded-full bg-black/65 border border-white/10 font-mono text-[11px] text-white truncate">
                     📸 {photographerName}
                   </span>
                   {canDelete && (onDeleteRequest || onReplaceRequest) && (
@@ -183,7 +184,7 @@ export default function PassportGrid({
                           onClick={(e) => { e.stopPropagation(); onReplaceRequest(item); }}
                           title={t('replacePhoto')}
                           aria-label={`${t('replacePhoto')} ${meta.paese || ''}`}
-                          className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-surface-container-lowest/85 border border-outline-variant text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-black/65 border border-white/15 text-white hover:text-primary hover:border-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           <Camera className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -193,7 +194,7 @@ export default function PassportGrid({
                           type="button"
                           onClick={(e) => { e.stopPropagation(); onDeleteRequest(item); }}
                           aria-label={`${t('delete')} ${meta.paese || ''}`}
-                          className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-surface-container-lowest/85 border border-outline-variant text-on-surface-variant hover:text-error hover:border-error transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                          className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-sm bg-black/65 border border-white/15 text-white hover:text-error hover:border-error transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                           <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
@@ -203,8 +204,16 @@ export default function PassportGrid({
                 </div>
                 <div className="p-gutter-md flex flex-col gap-gutter-sm flex-1 justify-between">
                   <div className="flex items-start justify-between gap-gutter-sm">
-                    <h2 className="font-title text-title-md text-on-surface">{meta.paese || 'Passaporto'}</h2>
-                    <span className="px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0">{translateContinent(meta.continente)}</span>
+                    <h2 className="font-title text-title-md text-on-surface flex items-center gap-gutter-xs min-w-0">
+                      <CountryFlag isoCode={meta.codice_iso} />
+                      <span className="truncate">{meta.paese || 'Passaporto'}</span>
+                    </h2>
+                    <span
+                      data-continent={meta.continente || ''}
+                      className="continent-badge px-gutter-sm py-0.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant shrink-0"
+                    >
+                      {translateContinent(meta.continente)}
+                    </span>
                   </div>
                   <div className="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-outline-variant">
                     <div className="flex items-center justify-between gap-gutter-sm">

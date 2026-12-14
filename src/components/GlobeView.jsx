@@ -3,6 +3,8 @@ import Globe from 'react-globe.gl';
 import * as THREE from 'three';
 import { Globe2, Loader2, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../lib/i18n';
+import { useTheme } from '../context/ThemeContext';
+import { isoToFlagEmoji } from './CountryFlag';
 import LightboxModal from './LightboxModal';
 
 const GEOJSON_URL =
@@ -13,6 +15,76 @@ const RARITY_GOLD_FILLS = {
   2: 'rgba(234, 179, 8, 0.72)',
   3: 'rgba(245, 158, 11, 0.85)',
   4: 'rgba(251, 191, 36, 0.98)',
+};
+
+const RARITY_LIGHT_FILLS = {
+  1: 'rgba(217, 119, 6, 0.65)',
+  2: 'rgba(217, 119, 6, 0.78)',
+  3: 'rgba(180, 83, 9, 0.88)',
+  4: 'rgba(245, 158, 11, 0.96)',
+};
+
+const GLOBE_THEMES = {
+  dark: {
+    oceanColor: '#0f172a',
+    oceanEmissive: '#070b14',
+    oceanSpecular: '#1e293b',
+    atmosphere: '#eab308',
+    unownedCap: 'rgba(30, 41, 59, 0.65)',
+    unownedSide: 'rgba(15, 23, 42, 0.35)',
+    unownedStroke: 'rgba(148, 163, 184, 0.25)',
+    ownedSide: 'rgba(253, 224, 71, 0.25)',
+    ownedStroke: '#fde047',
+    fills: RARITY_GOLD_FILLS,
+    tooltipBg: '#0C0E15',
+    tooltipBorderDefault: '#434654',
+    tooltipBorderOwned: '#fde047',
+    tooltipText: '#E2E2EC',
+    tooltipTitleOwned: '#fde047',
+    tooltipStars: '#B4C5FF',
+    tooltipMuted: '#8D90A0',
+    tooltipShadow: '0 8px 24px rgba(0,0,0,0.45)',
+  },
+  light: {
+    oceanColor: '#cbd5e1',
+    oceanEmissive: '#94a3b8',
+    oceanSpecular: '#e2e8f0',
+    atmosphere: '#38bdf8',
+    unownedCap: 'rgba(255, 255, 255, 0.88)',
+    unownedSide: 'rgba(148, 163, 184, 0.35)',
+    unownedStroke: 'rgba(100, 116, 139, 0.45)',
+    ownedSide: 'rgba(217, 119, 6, 0.32)',
+    ownedStroke: '#b45309',
+    fills: RARITY_LIGHT_FILLS,
+    tooltipBg: '#ffffff',
+    tooltipBorderDefault: '#cbd5e1',
+    tooltipBorderOwned: '#d97706',
+    tooltipText: '#0f172a',
+    tooltipTitleOwned: '#b45309',
+    tooltipStars: '#0284c7',
+    tooltipMuted: '#64748b',
+    tooltipShadow: '0 8px 24px rgba(15,23,42,0.16)',
+  },
+  colorful: {
+    oceanColor: '#1e1b4b',
+    oceanEmissive: '#17123b',
+    oceanSpecular: '#06b6d4',
+    atmosphere: '#06b6d4',
+    unownedCap: 'rgba(49, 46, 129, 0.68)',
+    unownedSide: 'rgba(30, 27, 75, 0.4)',
+    unownedStroke: 'rgba(165, 180, 252, 0.35)',
+    ownedSide: 'rgba(251, 191, 36, 0.32)',
+    ownedStroke: '#fbbf24',
+    fills: RARITY_GOLD_FILLS,
+    tooltipBg: '#1e1642',
+    tooltipBorderDefault: 'rgba(255, 255, 255, 0.24)',
+    tooltipBorderOwned: '#fbbf24',
+    tooltipText: '#fdf4ff',
+    tooltipTitleOwned: '#fde68a',
+    tooltipStars: '#06b6d4',
+    tooltipMuted: '#a5b4fc',
+    tooltipShadow: '0 8px 24px rgba(15,11,38,0.6)',
+  },
 };
 
 const ADM0_TO_ISO2 = {
@@ -65,6 +137,8 @@ function resolveFeatureIso2(feature, catalogByName) {
 
 export default function GlobeView({ allCollections, catalog, profiles, currentUserId }) {
   const { t } = useLanguage();
+  const { theme } = useTheme();
+  const globeTheme = GLOBE_THEMES[theme] || GLOBE_THEMES.dark;
   const containerRef = useRef(null);
   const globeRef = useRef(null);
   const toastTimerRef = useRef(null);
@@ -87,6 +161,13 @@ export default function GlobeView({ allCollections, catalog, profiles, currentUs
       }),
     []
   );
+
+  useEffect(() => {
+    globeMaterial.color.set(globeTheme.oceanColor);
+    globeMaterial.emissive.set(globeTheme.oceanEmissive);
+    globeMaterial.specular.set(globeTheme.oceanSpecular);
+    globeMaterial.needsUpdate = true;
+  }, [globeMaterial, globeTheme]);
 
   useEffect(() => {
     return () => {
@@ -202,20 +283,70 @@ export default function GlobeView({ allCollections, catalog, profiles, currentUs
     }
   }
 
-  function getCountryInfo(feature) {
-    const iso2 = feature?.__iso2 || '';
-    const ownedEntry = iso2 ? ownedByIso.get(iso2) : null;
-    const catalogMeta = ownedEntry?.catalogo_master || (iso2 ? catalogByIso.get(iso2) : null);
-    const name = catalogMeta?.paese || feature?.properties?.ADMIN || feature?.properties?.NAME || iso2 || '—';
-    const rarity = catalogMeta?.rarita ? Math.max(1, Math.min(4, Number(catalogMeta.rarita))) : null;
-    return { iso2, ownedEntry, catalogMeta, name, rarity };
-  }
+  const getCountryInfo = useCallback(
+    (feature) => {
+      const iso2 = feature?.__iso2 || '';
+      const ownedEntry = iso2 ? ownedByIso.get(iso2) : null;
+      const catalogMeta = ownedEntry?.catalogo_master || (iso2 ? catalogByIso.get(iso2) : null);
+      const name = catalogMeta?.paese || feature?.properties?.ADMIN || feature?.properties?.NAME || iso2 || '—';
+      const rarity = catalogMeta?.rarita ? Math.max(1, Math.min(4, Number(catalogMeta.rarita))) : null;
+      return { iso2, ownedEntry, catalogMeta, name, rarity };
+    },
+    [ownedByIso, catalogByIso]
+  );
+
+  const polygonAltitude = useCallback(
+    (feature) => (getCountryInfo(feature).ownedEntry ? 0.025 : 0.006),
+    [getCountryInfo]
+  );
+
+  const polygonCapColor = useCallback(
+    (feature) => {
+      const { ownedEntry, rarity } = getCountryInfo(feature);
+      if (!ownedEntry) return globeTheme.unownedCap;
+      return globeTheme.fills[rarity || 1] || globeTheme.fills[1];
+    },
+    [getCountryInfo, globeTheme]
+  );
+
+  const polygonSideColor = useCallback(
+    (feature) => (getCountryInfo(feature).ownedEntry ? globeTheme.ownedSide : globeTheme.unownedSide),
+    [getCountryInfo, globeTheme]
+  );
+
+  const polygonStrokeColor = useCallback(
+    (feature) => (getCountryInfo(feature).ownedEntry ? globeTheme.ownedStroke : globeTheme.unownedStroke),
+    [getCountryInfo, globeTheme]
+  );
+
+  const polygonLabel = useCallback(
+    (feature) => {
+      const { iso2, ownedEntry, name, rarity } = getCountryInfo(feature);
+      const isoLower = String(iso2 || '').trim().toLowerCase();
+      const hasValidIso = /^[a-z]{2}$/.test(isoLower);
+      const flagHtml = hasValidIso
+        ? `<img src="https://flagcdn.com/w40/${isoLower}.png" alt="" referrerpolicy="no-referrer" style="width:20px;height:14px;object-fit:cover;border-radius:2px;flex-shrink:0;box-shadow:0 1px 2px rgba(0,0,0,0.25);" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline-block';" /><span style="display:none;font-size:13px;line-height:1;flex-shrink:0;">${isoToFlagEmoji(iso2)}</span>`
+        : '';
+      const stars = rarity ? `${'★'.repeat(rarity)}${'☆'.repeat(4 - rarity)}` : '';
+      const status = ownedEntry ? t('globeOwnedStatus') : t('globeMissingStatus');
+      return `<div style="background:${globeTheme.tooltipBg};border:1px solid ${
+        ownedEntry ? globeTheme.tooltipBorderOwned : globeTheme.tooltipBorderDefault
+      };border-radius:6px;padding:8px 10px;color:${globeTheme.tooltipText};font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:1.4;box-shadow:${globeTheme.tooltipShadow};max-width:250px;">
+        <div style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:${
+          ownedEntry ? globeTheme.tooltipTitleOwned : globeTheme.tooltipText
+        };">${flagHtml}<span>${escapeHtml(name)}</span></div>
+        ${stars ? `<div style="color:${globeTheme.tooltipStars};font-size:11px;margin-top:3px;">${stars}</div>` : ''}
+        <div style="color:${ownedEntry ? globeTheme.tooltipText : globeTheme.tooltipMuted};font-size:11px;margin-top:3px;">${escapeHtml(status)}</div>
+      </div>`;
+    },
+    [getCountryInfo, globeTheme, t]
+  );
 
   return (
     <div className="flex flex-col gap-gutter-md">
       <div
         ref={containerRef}
-        className="relative w-full h-[64dvh] min-h-[440px] max-h-[680px] bg-[#0b1120] border border-outline-variant rounded overflow-hidden flex items-center justify-center"
+        className="relative w-full h-[64dvh] min-h-[440px] max-h-[680px] globe-canvas-bg border border-outline-variant rounded overflow-hidden flex items-center justify-center transition-colors duration-200"
       >
         <div className="absolute top-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-gutter-sm pointer-events-none">
           <div
@@ -247,7 +378,7 @@ export default function GlobeView({ allCollections, catalog, profiles, currentUs
 
           <div className="pointer-events-auto px-gutter-md py-1.5 rounded-sm bg-surface-container-lowest/95 border border-outline-variant flex items-center gap-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
             <span className="flex items-center gap-gutter-xs">
-              <Globe2 className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+              <Globe2 className="w-4 h-4 gold-badge-icon shrink-0" aria-hidden="true" />
               <strong className="text-on-surface">{ownedByIso.size}</strong> {t('globeCountriesCount')}
             </span>
             <span className="hidden sm:inline text-outline" aria-hidden="true">·</span>
@@ -256,8 +387,8 @@ export default function GlobeView({ allCollections, catalog, profiles, currentUs
               {[1, 2, 3, 4].map((r) => (
                 <span key={r} className="inline-flex items-center gap-1">
                   <span
-                    className="w-2.5 h-2.5 rounded-[2px] border border-amber-300/60"
-                    style={{ backgroundColor: RARITY_GOLD_FILLS[r] }}
+                    className="w-2.5 h-2.5 rounded-[2px] border border-outline"
+                    style={{ backgroundColor: globeTheme.fills[r] }}
                     aria-hidden="true"
                   />
                   <span>{r}★</span>
@@ -292,33 +423,14 @@ export default function GlobeView({ allCollections, catalog, profiles, currentUs
             backgroundColor="rgba(0,0,0,0)"
             globeMaterial={globeMaterial}
             showAtmosphere
-            atmosphereColor="#eab308"
+            atmosphereColor={globeTheme.atmosphere}
             atmosphereAltitude={0.14}
             polygonsData={enrichedCountries}
-            polygonAltitude={(feature) => (getCountryInfo(feature).ownedEntry ? 0.025 : 0.006)}
-            polygonCapColor={(feature) => {
-              const { ownedEntry, rarity } = getCountryInfo(feature);
-              if (!ownedEntry) return 'rgba(30, 41, 59, 0.65)';
-              return RARITY_GOLD_FILLS[rarity || 1] || RARITY_GOLD_FILLS[1];
-            }}
-            polygonSideColor={(feature) =>
-              getCountryInfo(feature).ownedEntry ? 'rgba(253, 224, 71, 0.25)' : 'rgba(15, 23, 42, 0.35)'
-            }
-            polygonStrokeColor={(feature) =>
-              getCountryInfo(feature).ownedEntry ? '#fde047' : 'rgba(148, 163, 184, 0.25)'
-            }
-            polygonLabel={(feature) => {
-              const { ownedEntry, name, rarity } = getCountryInfo(feature);
-              const stars = rarity ? `${'★'.repeat(rarity)}${'☆'.repeat(4 - rarity)}` : '';
-              const status = ownedEntry ? t('globeOwnedStatus') : t('globeMissingStatus');
-              return `<div style="background:#0C0E15;border:1px solid ${
-                ownedEntry ? '#fde047' : '#434654'
-              };border-radius:6px;padding:8px 10px;color:#E2E2EC;font-family:'Instrument Sans',sans-serif;font-size:12px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,0.45);max-width:240px;">
-                <div style="font-weight:600;font-size:13px;color:${ownedEntry ? '#fde047' : '#E2E2EC'};">${escapeHtml(name)}</div>
-                ${stars ? `<div style="color:#B4C5FF;font-size:11px;margin-top:2px;">${stars}</div>` : ''}
-                <div style="color:${ownedEntry ? '#E2E2EC' : '#8D90A0'};font-size:11px;margin-top:3px;">${escapeHtml(status)}</div>
-              </div>`;
-            }}
+            polygonAltitude={polygonAltitude}
+            polygonCapColor={polygonCapColor}
+            polygonSideColor={polygonSideColor}
+            polygonStrokeColor={polygonStrokeColor}
+            polygonLabel={polygonLabel}
             onPolygonClick={(feature) => {
               const { ownedEntry } = getCountryInfo(feature);
               if (ownedEntry) {

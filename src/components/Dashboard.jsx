@@ -11,6 +11,7 @@ import ReplacePhotoModal from './ReplacePhotoModal';
 import { HeaderPWAInstallButton } from './PWAInstallButton';
 import AchievementsBar from './AchievementsBar';
 import LightboxModal from './LightboxModal';
+import { ThemeToggle } from '../context/ThemeContext';
 
 const GlobeView = lazy(() => import('./GlobeView'));
 
@@ -150,17 +151,18 @@ export default function Dashboard({ session }) {
   }
 
   return (
-    <div className="min-h-screen w-full bg-surface flex flex-col overflow-x-hidden">
-      <header className="w-full bg-surface-container-low border-b border-outline-variant">
+    <div className="min-h-screen w-full app-canvas flex flex-col overflow-x-hidden">
+      <header className="w-full bg-surface-container-low theme-glass-panel border-b border-outline-variant">
         <div className="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm sm:py-gutter-md flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-sm lg:gap-gutter-md">
-          <div className="flex items-center justify-between gap-gutter-sm">
+          <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div className="flex items-baseline gap-gutter-sm shrink-0">
               <h1 className="font-headline text-headline-md text-on-surface">Visto</h1>
               <span className="hidden sm:inline font-mono text-mono-sm text-outline uppercase">{t('brandSubtitle')}</span>
             </div>
 
-            <div className="flex items-center gap-gutter-xs sm:gap-gutter-sm lg:hidden">
+            <div className="flex flex-wrap items-center justify-end gap-gutter-xs sm:gap-gutter-sm lg:hidden">
               <HeaderPWAInstallButton />
+              <ThemeToggle />
               <LanguageToggle />
               <button type="button" onClick={() => setIsAccountOpen(true)} aria-label={t('accountSettings')} className="inline-flex items-center gap-gutter-xs px-gutter-sm min-h-[44px] sm:min-h-[40px] rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-outline transition-colors">
                 <span className="font-mono text-mono-sm max-w-[96px] truncate">{currentUsername}</span>
@@ -188,6 +190,7 @@ export default function Dashboard({ session }) {
 
             <div className="hidden lg:flex items-center gap-gutter-sm">
               <HeaderPWAInstallButton />
+              <ThemeToggle />
               <LanguageToggle />
               <button type="button" onClick={() => setIsAccountOpen(true)} aria-label={t('accountSettings')} className="inline-flex items-center gap-gutter-xs px-gutter-sm py-1.5 min-h-[40px] rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface hover:border-outline hover:bg-surface-container transition-colors">
                 <span className="font-mono text-mono-sm max-w-[140px] truncate">{currentUsername}</span>
@@ -238,7 +241,7 @@ export default function Dashboard({ session }) {
         ) : (
           <Suspense
             fallback={
-              <div className="w-full h-[64dvh] min-h-[440px] max-h-[680px] bg-[#0b1120] border border-outline-variant rounded flex flex-col items-center justify-center gap-gutter-sm">
+              <div className="w-full h-[64dvh] min-h-[440px] max-h-[680px] globe-canvas-bg border border-outline-variant rounded flex flex-col items-center justify-center gap-gutter-sm">
                 <Loader2 className="w-7 h-7 text-primary animate-spin" aria-hidden="true" />
                 <p className="font-mono text-mono-sm text-on-surface-variant">{t('globeLoading')}</p>
               </div>
@@ -288,8 +291,8 @@ export default function Dashboard({ session }) {
       />
 
       {deleteTarget && (
-        <div className="fixed inset-0 z-40 bg-surface-container-lowest/85 flex items-center justify-center p-gutter-md">
-          <div role="dialog" aria-modal="true" aria-labelledby="delete-title" className="w-full max-w-[400px] bg-surface-container-low border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div className="fixed inset-0 z-40 theme-modal-backdrop flex items-center justify-center p-gutter-md">
+          <div role="dialog" aria-modal="true" aria-labelledby="delete-title" className="w-full max-w-[400px] bg-surface-container-low theme-modal-surface border border-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
             <h2 id="delete-title" className="font-headline text-headline-md text-on-surface">{t('deleteConfirmTitle')}</h2>
             <p className="font-body text-body-sm text-on-surface-variant">
               <strong className="text-on-surface">{deleteTarget.catalogo_master?.paese || ''}</strong> {t('deleteConfirmBody')}

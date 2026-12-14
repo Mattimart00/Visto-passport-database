@@ -105,9 +105,9 @@ export default function ReplacePhotoModal({ item, initialFile, session, onClose,
   return (
     <div
       onMouseDown={(e) => e.target === e.currentTarget && !submitting && onClose()}
-      className="fixed inset-0 z-40 bg-surface-container-lowest/85 flex items-center justify-center p-gutter-sm sm:p-gutter-lg"
+      className="fixed inset-0 z-40 theme-modal-backdrop flex items-center justify-center p-gutter-sm sm:p-gutter-lg"
     >
-      <div role="dialog" aria-modal="true" aria-labelledby="replace-modal-title" className="w-full max-w-[480px] max-h-[92dvh] bg-surface-container-low border border-outline-variant rounded flex flex-col overflow-hidden">
+      <div role="dialog" aria-modal="true" aria-labelledby="replace-modal-title" className="w-full max-w-[480px] max-h-[92dvh] bg-surface-container-low theme-modal-surface border border-outline-variant rounded flex flex-col overflow-hidden">
         <header className="px-gutter-md sm:px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md shrink-0">
           <div className="flex flex-col gap-gutter-xs min-w-0">
             <span className="font-mono text-mono-sm text-outline uppercase truncate">{countryName}</span>

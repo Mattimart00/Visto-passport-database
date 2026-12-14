@@ -6,6 +6,7 @@ import { computeUserAchievements } from '../utils/achievements';
 import { AchievementIcon } from './AchievementsBar';
 import FriendCollectionModal from './FriendCollectionModal';
 import LightboxModal from './LightboxModal';
+import CountryFlag from './CountryFlag';
 
 function formatRelativeTime(isoString, language) {
   if (!isoString) return '';
@@ -90,7 +91,7 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
   return (
     <div className="flex flex-col gap-gutter-lg">
       {!loading && recentCaptures.length > 0 && (
-        <section aria-label={t('recentCapturesTitle')} className="w-full bg-surface-container-low border border-outline-variant rounded overflow-hidden">
+        <section aria-label={t('recentCapturesTitle')} className="w-full bg-surface-container-low theme-glass-panel border border-outline-variant rounded overflow-hidden">
           <div className="px-gutter-md py-gutter-sm border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
             <h2 className="font-title text-title-md text-on-surface flex items-center gap-gutter-xs">
               <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
@@ -129,10 +130,13 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
                           <BookOpen className="w-3.5 h-3.5 text-outline" aria-hidden="true" />
                         )}
                       </div>
-                      <p className="font-body text-body-sm text-on-surface truncate">
-                        <strong className="font-semibold text-on-surface">{ownerName}</strong>{' '}
-                        <span className="text-on-surface-variant">{t('capturedVerb')}</span>{' '}
-                        <strong className="font-semibold text-primary">{countryName}</strong>{' '}
+                      <p className="font-body text-body-sm text-on-surface flex items-center gap-1.5 flex-wrap min-w-0">
+                        <strong className="font-semibold text-on-surface">{ownerName}</strong>
+                        <span className="text-on-surface-variant">{t('capturedVerb')}</span>
+                        <span className="inline-flex items-center gap-1 font-semibold text-primary">
+                          <CountryFlag isoCode={meta.codice_iso} />
+                          <span>{countryName}</span>
+                        </span>
                         <span className="font-mono text-mono-sm text-outline">({rarita}★)</span>
                       </p>
                     </div>
@@ -147,7 +151,7 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
         </section>
       )}
 
-      <section className="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <section className="w-full bg-surface-container-low theme-glass-panel border border-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div className="flex flex-col gap-gutter-xs">
           <h2 className="font-headline text-headline-md text-on-surface flex items-center gap-gutter-sm">
             <Trophy className="w-5 h-5 text-primary" aria-hidden="true" />
@@ -202,8 +206,8 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
                 onClick={() => setSelectedPlayer(player)}
                 className={`w-full text-left border rounded p-gutter-md flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isMe
-                    ? 'bg-surface-container border-primary'
-                    : 'bg-surface-container-low border-outline-variant hover:border-outline hover:bg-surface-container'
+                    ? 'bg-surface-container theme-glass-panel border-primary'
+                    : 'bg-surface-container-low theme-glass-panel border-outline-variant hover:border-outline hover:bg-surface-container'
                 }`}
               >
                 <div className="flex items-center gap-gutter-md min-w-0">
@@ -217,7 +221,7 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
                       {player.unlockedBadges.length > 0 && (
                         <span className="inline-flex items-center gap-1 shrink-0" aria-label={`${player.unlockedBadges.length} ${t('unlockedBadgesLabel')}`}>
                           {player.unlockedBadges.map((badge) => (
-                            <span key={badge.id} title={`${t(badge.titleKey)} — ${t(badge.descKey)}`} className="text-amber-400">
+                            <span key={badge.id} title={`${t(badge.titleKey)} — ${t(badge.descKey)}`} className="gold-badge-icon">
                               <AchievementIcon iconKey={badge.iconKey} className="w-3.5 h-3.5" />
                             </span>
                           ))}
@@ -235,9 +239,9 @@ export default function Leaderboard({ profiles, allCollections, catalog, current
                 <div className="flex items-center justify-between lg:justify-end gap-gutter-md">
                   <div className="grid grid-cols-3 sm:grid-cols-6 gap-gutter-sm">
                     {CONTINENT_KEYS.map(({ key, short }) => (
-                      <div key={key} title={translateContinent(key)} className="px-gutter-sm py-1 rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-gutter-xs">
-                        <span className="font-mono text-[11px] text-outline">{short}</span>
-                        <span className="font-mono text-mono-sm text-on-surface tabular-nums">{player.continents[key] || 0}</span>
+                      <div key={key} data-continent={key} title={translateContinent(key)} className="continent-badge px-gutter-sm py-1 rounded-sm bg-surface-container-lowest border border-outline-variant flex items-center justify-between gap-gutter-xs">
+                        <span className="font-mono text-[11px] opacity-80">{short}</span>
+                        <span className="font-mono text-mono-sm tabular-nums">{player.continents[key] || 0}</span>
                       </div>
                     ))}
                   </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { LanguageToggle, useLanguage } from '../lib/i18n';
+import { ThemeToggle } from '../context/ThemeContext';
 
 export default function Login() {
   const { t } = useLanguage();
@@ -68,15 +69,18 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-surface flex items-center justify-center p-gutter-md sm:p-gutter-lg">
+    <div className="min-h-screen w-full app-canvas flex items-center justify-center p-gutter-md sm:p-gutter-lg">
       <main className="w-full max-w-[420px]">
-        <article className="w-full bg-surface-container-low border border-outline-variant rounded p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <article className="w-full bg-surface-container-low theme-glass-panel border border-outline-variant rounded p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
           <header className="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
-            <div className="flex items-center justify-between gap-gutter-sm">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
               <span className="font-mono text-mono-sm text-outline tracking-wider uppercase">
                 Visto · {t('brandSubtitle')}
               </span>
-              <LanguageToggle />
+              <div className="flex items-center gap-1.5">
+                <ThemeToggle />
+                <LanguageToggle />
+              </div>
             </div>
             <h1 className="font-headline text-headline-lg text-on-surface text-balance">
               {isRegister ? t('registerTitle') : t('loginTitle')}

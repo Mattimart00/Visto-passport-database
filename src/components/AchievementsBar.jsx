@@ -34,7 +34,7 @@ export default function AchievementsBar({ userId, allCollections }) {
   return (
     <section
       aria-label={t('achievementsTitle')}
-      className="w-full bg-surface-container-low border border-outline-variant rounded overflow-hidden"
+      className="w-full bg-surface-container-low theme-glass-panel border border-outline-variant rounded overflow-hidden"
     >
       <button
         type="button"
@@ -43,7 +43,7 @@ export default function AchievementsBar({ userId, allCollections }) {
         className="w-full px-gutter-md py-gutter-sm min-h-[44px] flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
       >
         <div className="flex items-center gap-gutter-sm min-w-0">
-          <Award className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />
+          <Award className="w-4 h-4 gold-badge-icon shrink-0" aria-hidden="true" />
           <span className="font-title text-title-md text-on-surface truncate">
             {t('achievementsTitle')} ({unlockedList.length}/{achievements.length})
           </span>
@@ -53,7 +53,7 @@ export default function AchievementsBar({ userId, allCollections }) {
           {!expanded && unlockedList.length > 0 && (
             <div className="flex items-center gap-1.5">
               {unlockedList.map((badge) => (
-                <span key={badge.id} title={`${t(badge.titleKey)} — ${t(badge.descKey)}`} className="text-amber-400">
+                <span key={badge.id} title={`${t(badge.titleKey)} — ${t(badge.descKey)}`} className="gold-badge-icon">
                   <AchievementIcon iconKey={badge.iconKey} className="w-4 h-4" />
                 </span>
               ))}
@@ -77,14 +77,14 @@ export default function AchievementsBar({ userId, allCollections }) {
                 title={description}
                 className={`px-gutter-sm py-gutter-sm rounded-sm border flex items-start gap-gutter-sm transition-colors duration-state-change ease-state-change ${
                   badge.unlocked
-                    ? 'bg-amber-400/10 border-amber-400/50 text-on-surface'
+                    ? 'gold-callout text-on-surface'
                     : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant opacity-60'
                 }`}
               >
                 <div
                   className={`w-8 h-8 rounded-sm flex items-center justify-center shrink-0 border ${
                     badge.unlocked
-                      ? 'bg-amber-400/15 border-amber-400/60 text-amber-400'
+                      ? 'gold-callout gold-badge-icon'
                       : 'bg-surface-container border-outline-variant text-outline'
                   }`}
                 >
@@ -93,7 +93,7 @@ export default function AchievementsBar({ userId, allCollections }) {
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span
                     className={`font-label text-label-sm truncate ${
-                      badge.unlocked ? 'text-amber-300' : 'text-on-surface-variant'
+                      badge.unlocked ? 'gold-badge-icon' : 'text-on-surface-variant'
                     }`}
                   >
                     {title}

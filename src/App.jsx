@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './lib/supabase';
 import { LanguageProvider, useLanguage } from './lib/i18n';
+import { ThemeProvider } from './context/ThemeContext';
 import Login from './components/Login';
 import Dashboard from './components/Dashboard';
 
@@ -34,7 +35,7 @@ function AppContent() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen w-full bg-surface flex items-center justify-center p-gutter-lg">
+      <div className="min-h-screen w-full app-canvas flex items-center justify-center p-gutter-lg">
         <p className="font-mono text-mono-sm text-outline uppercase">
           {t('loadingSession')}
         </p>
@@ -47,8 +48,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
